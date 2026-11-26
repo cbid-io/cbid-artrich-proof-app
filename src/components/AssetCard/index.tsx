@@ -1,9 +1,10 @@
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LinkOutlined } from '@ant-design/icons'
 import { AssetCover } from '@/components/AssetCover'
 import { RankBadge } from '@/components/RankBadge'
 import { ROUTE_PATHS } from '@/router/routes'
+import { launchDraftNavigate, readLaunchDraft } from '@/pages/Launchpad/draft'
 import type { MallGoodsItem } from '@/api/mall'
 import { formatHkd } from '@/utils/format'
 import { hueFromNumber, toPrice } from '@/utils/artwork'
@@ -28,6 +29,8 @@ export function AssetCard({
 }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const location = useLocation()
+  const carriedDraft = launchDraftNavigate(readLaunchDraft(location.state))
   const onChain = goods.nftStatus === NFT_STATUS_SUCCESS
   const era = hasText(goods.era) ? goods.era.trim() : ''
   const size = hasText(goods.size) ? goods.size.trim() : ''
@@ -36,10 +39,12 @@ export function AssetCard({
   const goDetail = () =>
     navigate(
       `${ROUTE_PATHS.ART}/${encodeURIComponent(goods.nftContractAddress ?? '-')}/${goods.nftTokenId ?? 0}`,
+      carriedDraft,
     )
   const goLaunch = () =>
     navigate(
       `${ROUTE_PATHS.LAUNCHPAD}/${encodeURIComponent(goods.nftContractAddress ?? '-')}/${goods.nftTokenId ?? 0}`,
+      carriedDraft,
     )
 
   const onChainBadge = onChain ? (

@@ -28,6 +28,7 @@ interface LaunchConfigFormProps {
   initialBuyRules: Rule[]
   launching: boolean
   onFinish: (values: LaunchFormValues) => void
+  onClear: () => void
 }
 
 /** 右栏：代币配置表单（税率/分配/营销地址/分红下限/初始买入/社交链接） */
@@ -46,6 +47,7 @@ export function LaunchConfigForm({
   initialBuyRules,
   launching,
   onFinish,
+  onClear,
 }: LaunchConfigFormProps) {
   const { t } = useTranslation()
 
@@ -191,23 +193,27 @@ export function LaunchConfigForm({
         </Form.Item>
       ))}
 
-      {account ? (
-        <Button
-          type="primary"
-          size="large"
-          block
-          htmlType="submit"
-          loading={launching}
-          icon={<RocketOutlined />}
-          className={styles.launchBtn}
-        >
-          {t('launchpad.launchNow')}
-        </Button>
-      ) : (
-        <div className={styles.launchBtn}>
-          <ConnectWallet />
-        </div>
-      )}
+      <div className={styles.actionRow}>
+        <button type="button" className={styles.clearBtn} onClick={onClear}>
+          {t('launchpad.clearInfo')}
+        </button>
+        {account ? (
+          <Button
+            type="primary"
+            size="large"
+            htmlType="submit"
+            loading={launching}
+            icon={<RocketOutlined />}
+            className={styles.launchBtn}
+          >
+            {t('launchpad.launchNow')}
+          </Button>
+        ) : (
+          <div className={styles.launchBtn}>
+            <ConnectWallet />
+          </div>
+        )}
+      </div>
     </Form>
   )
 }

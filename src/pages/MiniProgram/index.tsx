@@ -1,31 +1,42 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { FileTextOutlined, FireOutlined } from '@ant-design/icons'
+import { FileTextOutlined } from '@ant-design/icons'
 import { ROUTE_PATHS } from '@/router/routes'
 import type { LaunchpadLocationState } from '@/pages/Launchpad/types'
-import { MINI_PROGRAMS } from './mock'
+import { MINI_PROGRAMS, type MiniProgramKind } from './mock'
 import styles from './index.module.css'
 
-type FilterId = 'hot' | 'all'
-
-/** 小程序：本地列表，当前一条 */
+/** 小程序：按创建代币 / 建池发行两类展示本地列表 */
 export function MiniProgram() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const [filter, setFilter] = useState<FilterId>('hot')
+  const [kind, setKind] = useState<MiniProgramKind>('pool')
 
   const view = useMemo(() => {
-    const items = MINI_PROGRAMS.filter((item) => filter === 'all' || item.hot)
+    const items = MINI_PROGRAMS.filter((item) => item.kind === kind).map((item) => ({
+      ...item,
+      badgeText: t(item.kind === 'token' ? 'miniProgram.tokenBadge' : 'miniProgram.poolBadge'),
+    }))
     return {
       countText: t('miniProgram.count', { count: items.length }),
       tabs: [
-        { id: 'hot' as const, label: t('miniProgram.hot'), active: filter === 'hot', showFlame: true },
-        { id: 'all' as const, label: t('miniProgram.all'), active: filter === 'all', showFlame: false },
+        {
+          id: 'pool' as const,
+          label: t('miniProgram.pool'),
+          badge: t('miniProgram.poolBadge'),
+          active: kind === 'pool',
+        },
+        {
+          id: 'token' as const,
+          label: t('miniProgram.token'),
+          badge: t('miniProgram.tokenBadge'),
+          active: kind === 'token',
+        },
       ],
       items,
     }
-  }, [filter, t])
+  }, [kind, t])
 
   return (
     <div className={styles.page}>
@@ -55,16 +66,20 @@ export function MiniProgram() {
       </header>
 
       <div className={styles.toolbar}>
-        <div className={styles.filters}>
+        <div className={styles.filters} role="tablist">
           {view.tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={tab.active}
               className={tab.active ? `${styles.filter} ${styles.filterActive}` : styles.filter}
-              onClick={() => setFilter(tab.id)}
+              onClick={() => setKind(tab.id)}
             >
-              {tab.showFlame ? <FireOutlined /> : null}
               <span>{tab.label}</span>
+              <span className={tab.id === 'pool' ? `${styles.tabBadge} ${styles.tabBadgePool}` : styles.tabBadge}>
+                {tab.badge}
+              </span>
             </button>
           ))}
         </div>
@@ -81,13 +96,14 @@ export function MiniProgram() {
               const state: LaunchpadLocationState = {
                 launchForm: item.launch,
                 miniProgramName: item.title,
+                launchMode: item.kind === 'token' ? 'curve' : 'pool',
               }
               navigate(ROUTE_PATHS.LAUNCHPAD, { state })
             }}
           >
             <div className={styles.cover}>
               <span className={styles.mark} aria-hidden>
-                <RobotMark />
+                <GavelMark />
               </span>
               <strong className={styles.coverName}>{item.coverName}</strong>
               <span className={styles.coverTagline}>{item.coverTagline}</span>
@@ -95,9 +111,16 @@ export function MiniProgram() {
             </div>
             <div className={styles.cardTitle}>
               <span className={styles.cardMark} aria-hidden>
-                <RobotMark />
+                <GavelMark small />
               </span>
               <h2>{item.title}</h2>
+              <span
+                className={
+                  item.kind === 'pool' ? `${styles.kindBadge} ${styles.kindBadgePool}` : styles.kindBadge
+                }
+              >
+                {item.badgeText}
+              </span>
             </div>
             <p className={styles.desc}>{item.description}</p>
           </button>
@@ -107,14 +130,14 @@ export function MiniProgram() {
   )
 }
 
-function RobotMark() {
+function GavelMark({ small = false }: { small?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className={styles.robot} fill="none">
-      <rect x="4" y="7" width="16" height="12" rx="3" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="9" cy="13" r="1.3" fill="currentColor" />
-      <circle cx="15" cy="13" r="1.3" fill="currentColor" />
-      <path d="M12 7V4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="12" cy="3.2" r="1.1" fill="currentColor" />
+    <svg viewBox="0 0 24 24" className={small ? styles.gavelSmall : styles.gavel} fill="none">
+      <g transform="rotate(-38 12 10)">
+        <rect x="7" y="2.5" width="10" height="5" rx="1.1" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M12 7.5v12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+      <path d="M3.5 20.8h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   )
 }

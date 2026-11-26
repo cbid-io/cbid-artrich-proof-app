@@ -50,8 +50,10 @@
     "docs": "Developer Docs",
     "building": "Building an app?",
     "contact": "Contact us",
-    "hot": "Hot",
-    "all": "All",
+    "token": "Create Token",
+    "tokenBadge": "Internal Launch",
+    "pool": "Pool Launch",
+    "poolBadge": "Direct to Pool",
     "count_one": "{{count}} mini program",
     "count_other": "{{count}} mini programs"
   },
@@ -188,7 +190,9 @@
   },
   "launchpad": {
     "title": "Launch Token",
+    "launchModePlaceholder": "Select",
     "usingMiniProgram": "Using mini program: {{name}}",
+    "pickMiniProgram": "Pick a Mini Program",
     "marketCapNow": "Current Market Cap",
     "buy": "Buy",
     "sell": "Sell",
@@ -219,6 +223,8 @@
     "initialBuy": "Initial Buy (BNB)",
     "initialBuyPlaceholder": "e.g. 0.1",
     "initialBuyMax": "Max {{max}} BNB",
+    "clearInfo": "Clear Config",
+    "clearArtwork": "Clear Artwork",
     "launchNow": "Launch Now",
     "social": {
       "optional": "Optional",

@@ -50,8 +50,10 @@
     "docs": "开发者文档",
     "building": "正在开发应用？",
     "contact": "联系我们",
-    "hot": "热门",
-    "all": "全部",
+    "token": "创建代币",
+    "tokenBadge": "内盘发射",
+    "pool": "建池发行",
+    "poolBadge": "直接入池",
     "count": "{{count}} 个小程序"
   },
   "bottomNav": {
@@ -187,7 +189,9 @@
   },
   "launchpad": {
     "title": "发射代币",
+    "launchModePlaceholder": "请选择",
     "usingMiniProgram": "使用小程序：{{name}}",
+    "pickMiniProgram": "挑选小程序",
     "marketCapNow": "当前市值",
     "buy": "买入",
     "sell": "卖出",
@@ -218,6 +222,8 @@
     "initialBuy": "初始买入 (BNB)",
     "initialBuyPlaceholder": "如 0.1",
     "initialBuyMax": "最多可买入 {{max}} BNB",
+    "clearInfo": "清除配置",
+    "clearArtwork": "清除艺术品",
     "launchNow": "立即发射",
     "social": {
       "optional": "选填",

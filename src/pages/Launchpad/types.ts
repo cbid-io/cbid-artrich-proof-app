@@ -20,11 +20,25 @@ export type LaunchRulePreset = Pick<
   'taxRate' | 'marketing' | 'dividend' | 'burn' | 'dividendMin' | 'initialBuy'
 >
 
+/** 发射方式，与小程序「建池发行 / 创建代币」两个分类对应 */
+export type LaunchMode = 'pool' | 'curve'
+
+/** 去选艺术品前暂存的发射页状态，返回时原样恢复 */
+export interface LaunchDraft {
+  form: LaunchFormValues
+  miniProgramName?: string
+  launchMode?: LaunchMode
+}
+
 /** 从小程序进入发射台时，通过路由 state 带入的规则模版 */
 export interface LaunchpadLocationState {
   launchForm?: LaunchRulePreset
   /** 模版来源小程序名称，用于标题下的提示 */
   miniProgramName?: string
+  /** 模版对应的发射方式 */
+  launchMode?: LaunchMode
+  /** 选择艺术品返回时带上的整页快照，优先于规则模版 */
+  launchDraft?: LaunchDraft
 }
 
 export const DEFAULT_LAUNCH_FORM_VALUES: LaunchFormValues = {

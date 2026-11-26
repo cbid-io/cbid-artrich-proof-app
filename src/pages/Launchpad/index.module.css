@@ -6,8 +6,149 @@
 
 .heading {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.headingMain {
+  display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.launchMode {
+  --btn-cut: 7px;
+  width: 248px;
+  height: 36px;
+}
+
+.launchMode:global(.ant-select) {
+  height: 36px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #f9fafb;
+}
+
+.launchMode:global(.ant-select-outlined) {
+  background: #101111 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  clip-path: polygon(
+    var(--btn-cut) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut)),
+    calc(100% - var(--btn-cut)) 100%,
+    0 100%,
+    0 var(--btn-cut)
+  );
+}
+
+.launchMode:global(.ant-select-outlined):hover,
+.launchMode:global(.ant-select-focused) {
+  background: #101111 !important;
+  border-color: var(--lime) !important;
+  box-shadow: none !important;
+}
+
+.launchMode :global(.ant-select-content),
+.launchMode :global(.ant-select-placeholder) {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.launchMode :global(.ant-select-placeholder) {
+  color: #a1a1aa !important;
+}
+
+.launchMode :global(.ant-select-content) {
+  color: #f4f4f5;
+}
+
+.launchMode :global(.ant-select-suffix) {
+  color: #a1a1aa;
+}
+
+.launchMode:hover :global(.ant-select-suffix),
+.launchMode:global(.ant-select-open) :global(.ant-select-suffix) {
+  color: var(--lime);
+}
+
+.launchMode :global(.ant-select-clear) {
+  background: #101111;
+  color: #a1a1aa;
+}
+
+.launchModePopup:global(.ant-select-dropdown) {
+  padding: 4px;
+  background: #101111 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+.launchModePopup :global(.ant-select-item) {
+  border-radius: 4px;
+  color: #f4f4f5 !important;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.launchModePopup :global(.ant-select-item-option-active),
+.launchModePopup :global(.ant-select-item-option-selected) {
+  background: var(--lime) !important;
+  color: var(--lime-ink) !important;
+}
+
+.launchModePopup :global(.ant-select-item-option-active) :global(.ant-select-item-option-content),
+.launchModePopup :global(.ant-select-item-option-selected) :global(.ant-select-item-option-content),
+.launchModePopup :global(.ant-select-item-option-selected) :global(.ant-select-item-option-state) {
+  color: var(--lime-ink) !important;
+}
+
+.pickProgram {
+  --btn-cut: 8px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  clip-path: polygon(
+    var(--btn-cut) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut)),
+    calc(100% - var(--btn-cut)) 100%,
+    0 100%,
+    0 var(--btn-cut)
+  );
+}
+
+.pickArrow {
+  font-size: 12px;
+  transition: transform 0.15s ease;
+}
+
+.pickProgram:hover .pickArrow {
+  transform: translateX(2px);
 }
 
 .pageTitle {
@@ -370,13 +511,47 @@
   width: 100%;
 }
 
+.actionRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.clearBtn {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #4b4e52;
+  border-radius: 6px;
+  background: transparent;
+  color: #d4d4d8;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.clearBtn:hover {
+  color: #f4f4f5;
+  border-color: #8b8e93;
+}
+
+.clearArtwork {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
 .launchBtn:global(.ant-btn) {
   --btn-cut: 10px;
+  flex: 1;
   height: 48px;
   font-size: 16px;
   font-weight: 700;
   font-family: var(--mono);
-  margin-top: 4px;
+  margin-top: 0;
   background: var(--lime) !important;
   color: var(--lime-ink) !important;
   border: none !important;
@@ -399,7 +574,8 @@
 }
 
 .launchBtn:not(:global(.ant-btn)) {
-  margin-top: 4px;
+  margin-top: 0;
+  margin-left: auto;
 }
 
 .page :global(.ant-input),

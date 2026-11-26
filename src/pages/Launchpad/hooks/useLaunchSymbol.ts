@@ -5,15 +5,20 @@ import { isValidAddress } from '@/utils/format'
 import { toTokenId } from '@/pages/Launchpad/utils/tokenId'
 import type { LaunchFormValues } from '@/pages/Launchpad/types'
 
-/** Symbol 固定取自绑定 NFT 的 tokenName（链上只读），发起后写入表单，不允许用户修改 */
+/**
+ * 直接从藏品打开发射台时，Symbol 取自绑定 NFT 的 tokenName。
+ * 已有代币配置或小程序模版时不覆盖。
+ */
 export function useLaunchSymbol(
   form: FormInstance<LaunchFormValues>,
   routeNftContract: string,
   routeNftTokenId: string,
+  enabled = true,
 ) {
   const { run: fetchTokenName } = useTokenName()
 
   useEffect(() => {
+    if (!enabled) return
     if (!routeNftContract || !isValidAddress(routeNftContract)) return
     const tokenId = routeNftTokenId ? toTokenId(routeNftTokenId) : null
     if (tokenId == null) return
@@ -28,5 +33,5 @@ export function useLaunchSymbol(
     return () => {
       cancelled = true
     }
-  }, [routeNftContract, routeNftTokenId, fetchTokenName, form])
+  }, [enabled, routeNftContract, routeNftTokenId, fetchTokenName, form])
 }

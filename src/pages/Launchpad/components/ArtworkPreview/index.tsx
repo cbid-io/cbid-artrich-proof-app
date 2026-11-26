@@ -13,10 +13,17 @@ interface ArtworkPreviewProps {
   hasNft: boolean
   artwork: ArtworkView | null
   onSelectArtwork: () => void
+  onClearArtwork: () => void
 }
 
 /** 左栏：已选藏品的信息卡片，或引导用户去选择藏品的占位入口 */
-export function ArtworkPreview({ loading, hasNft, artwork, onSelectArtwork }: ArtworkPreviewProps) {
+export function ArtworkPreview({
+  loading,
+  hasNft,
+  artwork,
+  onSelectArtwork,
+  onClearArtwork,
+}: ArtworkPreviewProps) {
   const { t } = useTranslation()
 
   if (loading && hasNft) {
@@ -119,6 +126,9 @@ export function ArtworkPreview({ loading, hasNft, artwork, onSelectArtwork }: Ar
             ))}
           </div>
         </div>
+        <button type="button" className={`${styles.clearBtn} ${styles.clearArtwork}`} onClick={onClearArtwork}>
+          {t('launchpad.clearArtwork')}
+        </button>
       </div>
     </div>
   )

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Spin } from 'antd'
 import { ROUTE_PATHS } from '@/router/routes'
+import { launchDraftNavigate, readLaunchDraft } from '@/pages/Launchpad/draft'
 import { getNftExplorerUrl } from '@/config'
 import { shortenAddress } from '@/utils/format'
 import { hasDisplayValue } from '@/utils/artwork'
@@ -19,6 +20,7 @@ import styles from './index.module.css'
 export function ArtDetail() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const location = useLocation()
   const { nftContract: nftContractParam, nftId: nftIdParam } = useParams()
   const nftContract =
     nftContractParam && nftContractParam !== '-' ? decodeURIComponent(nftContractParam) : ''
@@ -75,6 +77,7 @@ export function ArtDetail() {
   const onLaunch = () =>
     navigate(
       `${ROUTE_PATHS.LAUNCHPAD}/${encodeURIComponent(display.nftContract || '-')}/${display.tokenId || '0'}`,
+      launchDraftNavigate(readLaunchDraft(location.state)),
     )
 
   const nftExplorerUrl =

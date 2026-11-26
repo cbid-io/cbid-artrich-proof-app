@@ -129,9 +129,9 @@
   --btn-cut: 7px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 14px;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: 0;
   background: #101111;
@@ -153,6 +153,27 @@
 .filterActive {
   border-color: var(--lime);
   background: var(--lime);
+  color: var(--lime-ink);
+}
+
+.tabBadge {
+  padding: 1px 6px;
+  border: 1px solid var(--lime);
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tabBadgePool {
+  border-color: #22d3ee;
+  color: #22d3ee;
+}
+
+.filterActive .tabBadge,
+.filterActive .tabBadgePool {
+  border-color: var(--lime-ink);
   color: var(--lime-ink);
 }
 
@@ -204,9 +225,14 @@
   color: #f4f4f5;
 }
 
-.robot {
+.gavel {
   width: 28px;
   height: 28px;
+}
+
+.gavelSmall {
+  width: 16px;
+  height: 16px;
 }
 
 .coverName {
@@ -246,16 +272,28 @@
   background: #101111;
 }
 
-.cardMark .robot {
-  width: 16px;
-  height: 16px;
-}
 
 .cardTitle h2 {
   margin: 0;
   color: #f9fafb;
   font-size: 15px;
   font-weight: 700;
+}
+
+.kindBadge {
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid var(--lime);
+  color: var(--lime);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.kindBadgePool {
+  border-color: #22d3ee;
+  color: #22d3ee;
 }
 
 .desc {

@@ -50,8 +50,10 @@
     "docs": "開發者文檔",
     "building": "正在開發應用？",
     "contact": "聯繫我們",
-    "hot": "熱門",
-    "all": "全部",
+    "token": "創建代幣",
+    "tokenBadge": "內盤發射",
+    "pool": "建池發行",
+    "poolBadge": "直接入池",
     "count": "{{count}} 個小程式"
   },
   "bottomNav": {
@@ -187,7 +189,9 @@
   },
   "launchpad": {
     "title": "發射代幣",
+    "launchModePlaceholder": "請選擇",
     "usingMiniProgram": "使用小程式：{{name}}",
+    "pickMiniProgram": "挑選小程式",
     "marketCapNow": "目前市值",
     "buy": "買入",
     "sell": "賣出",
@@ -218,6 +222,8 @@
     "initialBuy": "初始買入 (BNB)",
     "initialBuyPlaceholder": "如 0.1",
     "initialBuyMax": "最多可買入 {{max}} BNB",
+    "clearInfo": "清除配置",
+    "clearArtwork": "清除藝術品",
     "launchNow": "立即發射",
     "social": {
       "optional": "選填",

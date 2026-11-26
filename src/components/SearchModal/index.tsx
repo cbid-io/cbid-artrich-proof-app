@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SearchOutlined } from '@ant-design/icons'
 import { Spin } from 'antd'
@@ -8,6 +8,7 @@ import { useMixSearch } from '@/api/mall/hooks/useMixSearch'
 import { formatHkd } from '@/utils/format'
 import { formatAmountBnbCompact } from '@/utils/symbolTableRow'
 import { ROUTE_PATHS } from '@/router/routes'
+import { launchDraftNavigate, readLaunchDraft } from '@/pages/Launchpad/draft'
 import styles from './index.module.css'
 
 interface SearchModalProps {
@@ -35,6 +36,7 @@ function toPrice(value?: number | string): number {
 export function SearchModal({ open, onClose }: SearchModalProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const location = useLocation()
   const inputRef = useRef<HTMLInputElement>(null)
   const [keyword, setKeyword] = useState('')
   const { data, loading, search, reset } = useMixSearch()
@@ -107,7 +109,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   const go = (href: string) => {
     onClose()
-    navigate(href)
+    const draft = href.startsWith(`${ROUTE_PATHS.ART}/`)
+      ? readLaunchDraft(location.state)
+      : undefined
+    navigate(href, launchDraftNavigate(draft))
   }
 
   if (!open) return null

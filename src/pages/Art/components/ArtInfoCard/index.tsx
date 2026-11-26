@@ -42,10 +42,12 @@ export function ArtInfoCard({
         )}
       </div>
 
-      <div className={styles.valuationBox}>
-        <span className={styles.valuationLabel}>{t('asset.valuation')}</span>
-        <div className={styles.valuation}>{formatHkd(display.valuation)}</div>
-      </div>
+      {display.hasValuation ? (
+        <div className={styles.valuationBox}>
+          <span className={styles.valuationLabel}>{t('asset.valuation')}</span>
+          <div className={styles.valuation}>{formatHkd(display.valuation)}</div>
+        </div>
+      ) : null}
 
       <div className={styles.chainCertCompact}>
         <div className={styles.chainCertCompactTitle}>{t('art.chainCert')}</div>

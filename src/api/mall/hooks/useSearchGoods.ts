@@ -1,8 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
-import {
-  mallApi,
-  type MallGoodsItem,
-} from '@/api/mall'
+import type { MallGoodsItem } from '@/api/mall'
+import { searchArtworks } from '@/api/graph/artworks'
 import {
   getLibraryListCache,
   type LibraryListFilters,
@@ -18,8 +16,8 @@ export type SearchGoodsOptions = {
 }
 
 /**
- * 商城 searchGoods 分页加载：首次 / 条件变更重置，滚动触底追加。
- * 返回条数小于 pageSize 视为没有更多。
+ * 艺术品列表：subgraph 的 artworkLaunchStates 分页，触底追加。
+ * 本页条数小于 pageSize 视为没有更多。
  * 支持从 libraryListCache 恢复列表，避免路由往返闪烁。
  */
 export function useSearchGoods(pageSize = DEFAULT_PAGE_SIZE) {
@@ -57,15 +55,10 @@ export function useSearchGoods(pageSize = DEFAULT_PAGE_SIZE) {
 
       try {
         const keyword = filters.keyword?.trim()
-        const result = await mallApi.searchGoods({
-          ...filters,
-          keyword: keyword ? keyword.slice(0, 25) : undefined,
-          pageIndex,
-          pageSize,
-        })
+        const result = await searchArtworks(pageIndex, pageSize, keyword ? keyword.slice(0, 25) : undefined)
 
-        setHasMore(result.length >= pageSize)
-        setList((prev) => (append ? [...prev, ...result] : result))
+        setHasMore(result.fetched >= pageSize)
+        setList((prev) => (append ? [...prev, ...result.list] : result.list))
         pageIndexRef.current = pageIndex
         filtersRef.current = filters
       } catch (err) {

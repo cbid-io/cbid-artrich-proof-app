@@ -12,6 +12,7 @@ export function toEmptyArtDisplayView(nftContract: string, nftTokenId: number | 
     name: '',
     coverImageSrc: undefined as string | undefined,
     valuation: 0,
+    hasValuation: false,
     tokenId: nftTokenId != null ? String(nftTokenId) : '',
     nftContract,
     nftTimeStr: '',
@@ -23,13 +24,15 @@ export function toEmptyArtDisplayView(nftContract: string, nftTokenId: number | 
 
 /** 藏品详情 + 当前选中的画廊图 → 页面展示视图模型 */
 export function toArtDisplayView(goods: MallGoodsDetail, activeSrc?: string) {
+  const valuation =
+    formatEstimate(goods.estimatePriceMin, goods.estimatePriceMax) || toPrice(goods.nowPrice)
   return {
     hue: hueFromNumber(goods.number),
     code: goods.number,
     name: goods.title,
     coverImageSrc: activeSrc,
-    valuation:
-      formatEstimate(goods.estimatePriceMin, goods.estimatePriceMax) || toPrice(goods.nowPrice),
+    valuation,
+    hasValuation: valuation > 0,
     tokenId: goods.nftTokenId != null ? String(goods.nftTokenId) : '',
     nftContract: goods.nftContractAddress ?? '',
     nftTimeStr: formatMsTimestamp(goods.nftTime),

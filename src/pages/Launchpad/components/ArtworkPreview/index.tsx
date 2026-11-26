@@ -92,10 +92,12 @@ export function ArtworkPreview({
       <div className={styles.artworkMain}>
         <div className={styles.artworkName}>{artwork.name}</div>
         <div className={styles.artworkSub}>{artwork.number}</div>
-        <div className={styles.valuationRow}>
-          <span className={styles.valuationLabel}>{t('asset.valuation')}</span>
-          <span className={styles.valuation}>{formatHkd(artwork.valuation)}</span>
-        </div>
+        {artwork.valuation > 0 ? (
+          <div className={styles.valuationRow}>
+            <span className={styles.valuationLabel}>{t('asset.valuation')}</span>
+            <span className={styles.valuation}>{formatHkd(artwork.valuation)}</span>
+          </div>
+        ) : null}
         {infoRows.length > 0 && (
           <div className={styles.infoList}>
             {infoRows.map((it) => (

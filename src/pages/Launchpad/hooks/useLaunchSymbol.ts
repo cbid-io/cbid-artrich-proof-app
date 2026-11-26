@@ -14,6 +14,7 @@ export function useLaunchSymbol(
   routeNftContract: string,
   routeNftTokenId: string,
   enabled = true,
+  fallbackName = '',
 ) {
   const { run: fetchTokenName } = useTokenName()
 
@@ -23,15 +24,21 @@ export function useLaunchSymbol(
     const tokenId = routeNftTokenId ? toTokenId(routeNftTokenId) : null
     if (tokenId == null) return
     let cancelled = false
+    const applyFallback = () => {
+      const current = String(form.getFieldValue('symbol') ?? '').trim()
+      if (!cancelled && !current && fallbackName.trim()) {
+        form.setFieldValue('symbol', fallbackName.trim())
+      }
+    }
     fetchTokenName(routeNftContract, tokenId)
       .then((name) => {
-        if (!cancelled && name) form.setFieldValue('symbol', name)
+        if (cancelled) return
+        if (name) form.setFieldValue('symbol', name)
+        else applyFallback()
       })
-      .catch(() => {
-        /* 读取失败时保留空 Symbol，提交时的必填校验会拦截 */
-      })
+      .catch(applyFallback)
     return () => {
       cancelled = true
     }
-  }, [enabled, routeNftContract, routeNftTokenId, fetchTokenName, form])
+  }, [enabled, routeNftContract, routeNftTokenId, fetchTokenName, form, fallbackName])
 }

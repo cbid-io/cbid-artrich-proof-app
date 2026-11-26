@@ -32,6 +32,7 @@ export function AssetCard({
   const location = useLocation()
   const carriedDraft = launchDraftNavigate(readLaunchDraft(location.state))
   const onChain = goods.nftStatus === NFT_STATUS_SUCCESS
+  const showValuation = goods.nowPrice != null && goods.nowPrice !== ''
   const era = hasText(goods.era) ? goods.era.trim() : ''
   const size = hasText(goods.size) ? goods.size.trim() : ''
   const showSpecs = !!era || !!size
@@ -107,10 +108,12 @@ export function AssetCard({
             </div>
             <h3 className={styles.name}>{goods.title}</h3>
             <div className={styles.divider} />
-            <div className={styles.metaRow}>
-              <span className={styles.metaLabel}>{t('asset.valuation')}</span>
-              <span className={styles.value}>{formatHkd(toPrice(goods.nowPrice))}</span>
-            </div>
+            {showValuation ? (
+              <div className={styles.metaRow}>
+                <span className={styles.metaLabel}>{t('asset.valuation')}</span>
+                <span className={styles.value}>{formatHkd(toPrice(goods.nowPrice))}</span>
+              </div>
+            ) : null}
             <div className={styles.sizeRow}>
               <span className={styles.specLine}>
                 {era ? (
@@ -146,10 +149,12 @@ export function AssetCard({
               <span className={styles.name}>{goods.title}</span>
               <span className={styles.code}>{goods.number}</span>
             </div>
-            <div className={styles.metaRow}>
-              <span className={styles.metaLabel}>{t('asset.valuation')}</span>
-              <span className={styles.value}>{formatHkd(toPrice(goods.nowPrice))}</span>
-            </div>
+            {showValuation ? (
+              <div className={styles.metaRow}>
+                <span className={styles.metaLabel}>{t('asset.valuation')}</span>
+                <span className={styles.value}>{formatHkd(toPrice(goods.nowPrice))}</span>
+              </div>
+            ) : null}
             {specsBlock}
             <button
               className={styles.launchBtn}

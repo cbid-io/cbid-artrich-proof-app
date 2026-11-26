@@ -48,7 +48,13 @@ export function Launchpad() {
 
   const { account, isCorrectNetwork, switchNetwork } = useWallet()
   const { loading, artwork } = useArtworkDetail(routeNftContract, routeNftTokenId)
-  useLaunchSymbol(form, routeNftContract, routeNftTokenId, !launchDraft && !cleared)
+  useLaunchSymbol(
+    form,
+    routeNftContract,
+    routeNftTokenId,
+    !launchDraft && !cleared,
+    artwork?.name ?? '',
+  )
 
   const marketingBps = Form.useWatch('marketingBps', form) ?? defaultValues.marketingBps
   const dividendBps = Form.useWatch('dividendBps', form) ?? defaultValues.dividendBps

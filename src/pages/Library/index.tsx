@@ -22,7 +22,7 @@ function isArtDetailPath(pathname: string) {
   return pathname.startsWith(`${ROUTE_PATHS.ART}/`)
 }
 
-/** 艺术品：searchGoods 分页，触底自动加载 */
+/** 艺术品：subgraph 分页，触底自动加载 */
 export function Library() {
   const { t } = useTranslation()
   const cached = getLibraryListCache()

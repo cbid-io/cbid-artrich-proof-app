@@ -42,7 +42,7 @@ export function Sidebar() {
         <img className={styles.emblem} src="/images/logo.png" alt="art.rich" />
         <span className={styles.brandText}>
           <span className={styles.brandName}>art.rich</span>
-          <span className={styles.brandSub}>RWA Launchpad</span>
+          <span className={styles.brandSub}>Proof of Art Launch</span>
         </span>
       </div>
 

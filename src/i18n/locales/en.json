@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "RWA  Launchpad",
+    "appName": "Proof of Art Launch",
     "connectWallet": "Connect Wallet",
     "connecting": "Connecting...",
     "disconnect": "Disconnect",
@@ -63,7 +63,7 @@
   },
   "home": {
     "eyebrow": "Oriental Art · Reborn On-Chain",
-    "titleMain": "RWA  Launchpad",
+    "titleMain": "Proof of Art Launch",
     "subtitle": "Real Assets On-Chain · Price Discovery · Global Liquidity",
     "exploreLibrary": "Explore Artworks",
     "featured": "Featured Assets",

@@ -23,7 +23,7 @@ export const appKit = createAppKit({
   defaultNetwork: ACTIVE_NETWORK,
   projectId,
   metadata: {
-    name: 'RWA launchpad',
+    name: 'Proof of Art Launch',
     description: 'Real World Assets on-chain launchpad',
     url: window.location.origin,
     icons: [`${window.location.origin}/favicon.svg`],

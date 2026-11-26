@@ -7,7 +7,7 @@ import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { ConnectWallet } from '@/components/ConnectWallet'
 import { SearchModal } from '@/components/SearchModal'
 import { BottomNav } from '@/components/BottomNav'
-import { isDetailRoute } from '@/router/routes'
+import { isDetailRoute, ROUTE_PATHS } from '@/router/routes'
 import {
   bindPageScrollElement,
   getScrollTop,
@@ -30,6 +30,7 @@ export function Layout() {
   const pageScrollRef = useRef<HTMLDivElement>(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const showBack = !isTopLevelRoute(pathname)
+  const showMobileLogo = isTopLevelRoute(pathname)
   const isMac =
     typeof navigator !== 'undefined' && /Mac|iPhone|iPod|iPad/i.test(navigator.userAgent)
 
@@ -76,17 +77,31 @@ export function Layout() {
       <Sidebar />
       <div className={styles.content}>
         <header className={styles.topbar}>
-          <div className={styles.topLeft}>
-            {showBack && (
-              <button
-                type="button"
-                className={styles.backBtn}
-                aria-label={t('topbar.back')}
-                onClick={() => navigate(-1)}
-              >
-                <LeftOutlined />
-              </button>
-            )}
+          {(showMobileLogo || showBack) && (
+            <div className={styles.topLeft}>
+              {showMobileLogo && (
+                <button
+                  type="button"
+                  className={styles.mobileLogo}
+                  aria-label="art.rich"
+                  onClick={() => navigate(ROUTE_PATHS.HOME)}
+                >
+                  <img src="/images/logo.png" alt="" />
+                </button>
+              )}
+              {showBack && (
+                <button
+                  type="button"
+                  className={styles.backBtn}
+                  aria-label={t('topbar.back')}
+                  onClick={() => navigate(-1)}
+                >
+                  <LeftOutlined />
+                </button>
+              )}
+            </div>
+          )}
+          <div className={styles.topRight}>
             <button
               type="button"
               className={styles.search}
@@ -100,9 +115,9 @@ export function Layout() {
                 <kbd>K</kbd>
               </span>
             </button>
-          </div>
-          <div className={styles.topRight}>
-            <LanguageSwitch />
+            <div className={styles.lang}>
+              <LanguageSwitch />
+            </div>
             <div className={styles.wallet}>
               <ConnectWallet />
             </div>

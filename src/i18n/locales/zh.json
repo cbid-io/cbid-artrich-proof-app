@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "RWA  Launchpad",
+    "appName": "Proof of Art Launch",
     "connectWallet": "连接钱包",
     "connecting": "连接中...",
     "disconnect": "断开连接",
@@ -63,7 +63,7 @@
   },
   "home": {
     "eyebrow": "东方艺术 · 上链新生",
-    "titleMain": "RWA  发射台",
+    "titleMain": "Proof of Art Launch",
     "subtitle": "真实资产上链 · 价值发现 · 全球流通",
     "exploreLibrary": "探索艺术品",
     "featured": "精选资产",

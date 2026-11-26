@@ -38,7 +38,7 @@ export interface MenuItem {
 export const MENU_ITEMS: MenuItem[] = [
   { path: ROUTE_PATHS.HOME, labelKey: 'menu.home', icon: 'home' },
   { path: ROUTE_PATHS.TRADE, labelKey: 'menu.trade', icon: 'trade' },
-  { path: ROUTE_PATHS.LIBRARY, labelKey: 'menu.library', icon: 'library', badgeKey: 'menu.badgeHot' },
+  { path: ROUTE_PATHS.LIBRARY, labelKey: 'menu.library', icon: 'library' },
   { path: ROUTE_PATHS.LAUNCHPAD, labelKey: 'menu.launchpad', icon: 'launchpad' },
   { path: ROUTE_PATHS.LEADERBOARD, labelKey: 'menu.leaderboard', icon: 'leaderboard' },
   { path: ROUTE_PATHS.PORTFOLIO, labelKey: 'menu.portfolio', icon: 'portfolio' },

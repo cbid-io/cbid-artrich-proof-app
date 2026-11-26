@@ -6,7 +6,7 @@
   align-items: flex-start;
   justify-content: center;
   padding: 72px 16px 24px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.62);
   backdrop-filter: blur(4px);
 }
 
@@ -16,10 +16,10 @@
   min-height: 360px;
   max-height: calc(100vh - 96px);
   overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #0d0c0f;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #101111;
+  box-shadow: none;
 }
 
 .panelTop {
@@ -30,6 +30,9 @@
 }
 
 .searchBox {
+  --btn-cut: 8px;
+  position: relative;
+  isolation: isolate;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -37,30 +40,88 @@
   gap: 10px;
   padding: 0 14px;
   height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg-inset);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  clip-path: polygon(
+    var(--btn-cut) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut)),
+    calc(100% - var(--btn-cut)) 100%,
+    0 100%,
+    0 var(--btn-cut)
+  );
+}
+
+.searchBox::before,
+.closeBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--line);
+  transition: background 0.15s;
+}
+
+.searchBox::after,
+.closeBtn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: #0c0d0d;
+  clip-path: polygon(
+    calc(var(--btn-cut) - 2px) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut) + 2px),
+    calc(100% - var(--btn-cut) + 2px) 100%,
+    0 100%,
+    0 calc(var(--btn-cut) - 2px)
+  );
+  transition: background 0.15s;
+}
+
+.searchBox:focus-within::before,
+.closeBtn:hover::before {
+  background: var(--lime-border);
+}
+
+.searchBox:focus-within::after {
+  background: #141515;
 }
 
 .closeBtn {
+  --btn-cut: 8px;
+  position: relative;
+  isolation: isolate;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg-card);
+  height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   color: var(--text-dim);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  clip-path: polygon(
+    var(--btn-cut) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut)),
+    calc(100% - var(--btn-cut)) 100%,
+    0 100%,
+    0 var(--btn-cut)
+  );
+  transition: color 0.15s;
 }
 
 .closeBtn:hover {
-  background: var(--bg-elev);
-  color: var(--text-h);
-  border-color: color-mix(in srgb, var(--border) 70%, var(--text-dim));
+  color: var(--lime);
+}
+
+.closeBtn:hover::after {
+  background: #141515;
 }
 
 .closeKbd {
@@ -70,11 +131,11 @@
   min-width: 34px;
   height: 22px;
   padding: 0 6px;
-  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-  border-radius: 5px;
-  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #101111;
   color: inherit;
-  font-family: var(--mono, ui-monospace, monospace);
+  font-family: var(--mono);
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
@@ -84,6 +145,11 @@
   flex-shrink: 0;
   font-size: 16px;
   color: var(--text-dim);
+  transition: color 0.15s;
+}
+
+.searchBox:focus-within .searchIcon {
+  color: var(--lime);
 }
 
 .searchInput {
@@ -92,8 +158,9 @@
   border: none;
   background: transparent;
   color: var(--text-h);
-  font-size: 14px;
-  font-family: inherit;
+  font-size: 13px;
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
   outline: none;
 }
 
@@ -108,7 +175,9 @@
 .hint,
 .empty {
   padding: 24px 4px;
+  font-family: var(--mono);
   font-size: 13px;
+  letter-spacing: 0.02em;
   color: var(--text-dim);
 }
 
@@ -130,10 +199,12 @@
 }
 
 .sectionTitle {
+  margin: 0;
+  font-family: var(--mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  color: var(--lime);
   text-transform: uppercase;
 }
 
@@ -149,9 +220,9 @@
   gap: 10px;
   min-width: 0;
   padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #0c0d0d;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -160,8 +231,8 @@
 }
 
 .card:hover {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: var(--bg-elev);
+  border-color: var(--lime-border);
+  background: #141515;
 }
 
 .cover,
@@ -169,18 +240,20 @@
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
   object-fit: cover;
-  background: var(--bg-inset);
+  background: #0a0a0a;
 }
 
 .coverFallback {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--mono);
   font-size: 16px;
   font-weight: 700;
-  color: var(--text-h);
+  color: var(--lime);
 }
 
 .info {
@@ -199,6 +272,7 @@
 
 .sub {
   margin-top: 2px;
+  font-family: var(--mono);
   font-size: 11px;
   color: var(--text-dim);
   white-space: nowrap;
@@ -208,9 +282,10 @@
 
 .meta {
   margin-top: 4px;
+  font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--lime);
 }
 
 @media (max-width: 900px) {
@@ -220,6 +295,10 @@
 }
 
 @media (max-width: 560px) {
+  .overlay {
+    padding: 16px 12px 24px;
+  }
+
   .grid {
     grid-template-columns: 1fr;
   }

@@ -30,11 +30,19 @@
 }
 
 .topLeft {
-  flex: 1;
+  flex: 0 0 auto;
   min-width: 0;
-  display: flex;
+  display: none;
   align-items: center;
   gap: 10px;
+}
+
+.topLeft:has(.backBtn) {
+  display: flex;
+}
+
+.mobileLogo {
+  display: none;
 }
 
 .backBtn {
@@ -59,7 +67,10 @@
 }
 
 .search {
-  flex: 1;
+  --btn-cut: 8px;
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 520px;
   min-width: 0;
   max-width: 520px;
   display: flex;
@@ -67,31 +78,73 @@
   gap: 10px;
   height: 40px;
   padding: 0 12px 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  border-color: var(--line);
-  background: var(--bg-card);
+  border: none;
+  border-radius: 0;
+  background: transparent;
   cursor: pointer;
-  font-family: inherit;
+  font-family: var(--mono);
   text-align: left;
-  transition: border-color 0.15s, background 0.15s;
+  clip-path: polygon(
+    var(--btn-cut) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut)),
+    calc(100% - var(--btn-cut)) 100%,
+    0 100%,
+    0 var(--btn-cut)
+  );
 }
 
-.search:hover {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: var(--bg-elev);
+.search::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--line);
+  transition: background 0.15s;
+}
+
+.search::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: #101111;
+  clip-path: polygon(
+    calc(var(--btn-cut) - 2px) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut) + 2px),
+    calc(100% - var(--btn-cut) + 2px) 100%,
+    0 100%,
+    0 calc(var(--btn-cut) - 2px)
+  );
+  transition: background 0.15s;
+}
+
+.search:hover::before {
+  background: var(--lime-border);
+}
+
+.search:hover::after {
+  background: #141515;
 }
 
 .searchIcon {
   flex-shrink: 0;
   font-size: 15px;
   color: var(--text-dim);
+  transition: color 0.15s;
+}
+
+.search:hover .searchIcon {
+  color: var(--lime);
 }
 
 .searchPlaceholder {
   flex: 1;
   min-width: 0;
-  font-size: 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
   color: var(--text-dim);
   white-space: nowrap;
   overflow: hidden;
@@ -112,20 +165,27 @@
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #0c0d0d;
   color: var(--text-dim);
   font-size: 11px;
-  font-family: inherit;
+  font-family: var(--mono);
   line-height: 1;
 }
 
 .topRight {
-  flex-shrink: 0;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.lang {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
 }
 
 .wallet {
@@ -166,24 +226,58 @@
   }
   .topbar {
     padding: 0 12px;
+    gap: 8px;
   }
-  .topLeft {
-    flex: 0 1 auto;
+  .topLeft,
+  .topLeft:has(.mobileLogo) {
+    display: flex;
+    flex: 0 0 auto;
+  }
+  .topRight {
+    justify-content: flex-end;
+    gap: 2px;
+  }
+  .lang {
+    margin-left: 0;
+  }
+  .mobileLogo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .mobileLogo img {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    object-fit: cover;
   }
   .search {
-    flex: 0 0 auto;
+    flex: 0 0 36px;
     width: 36px;
     height: 36px;
     padding: 0;
     justify-content: center;
     max-width: none;
+    clip-path: none;
+    background: transparent;
+  }
+  .search::before,
+  .search::after {
+    display: none;
   }
   .searchPlaceholder,
   .searchShortcut {
     display: none;
   }
   .searchIcon {
-    font-size: 16px;
+    font-size: 24px;
     color: var(--text);
   }
 }

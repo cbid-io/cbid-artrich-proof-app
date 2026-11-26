@@ -23,4 +23,38 @@ export class PancakeRouterContract extends BaseContract {
   factory(): Promise<string> {
     return this.contract.factory()
   }
+
+  /** 用 BNB 买入（支持转账税） */
+  swapExactETHForTokensSupportingFeeOnTransferTokens(
+    amountOutMin: bigint,
+    path: string[],
+    to: string,
+    deadline: bigint,
+    value: bigint,
+  ) {
+    return this.contract.swapExactETHForTokensSupportingFeeOnTransferTokens(
+      amountOutMin,
+      path,
+      to,
+      deadline,
+      { value },
+    )
+  }
+
+  /** 卖出换 BNB（支持转账税） */
+  swapExactTokensForETHSupportingFeeOnTransferTokens(
+    amountIn: bigint,
+    amountOutMin: bigint,
+    path: string[],
+    to: string,
+    deadline: bigint,
+  ) {
+    return this.contract.swapExactTokensForETHSupportingFeeOnTransferTokens(
+      amountIn,
+      amountOutMin,
+      path,
+      to,
+      deadline,
+    )
+  }
 }

@@ -334,6 +334,24 @@
       "target": "目標",
       "remaining": "剩餘"
     },
+    "flap": {
+      "contribute": "認購",
+      "retry": "重試建池",
+      "refund": "退款",
+      "withdraw": "提取餘額",
+      "claim": "領取",
+      "claimCreator": "領取創建者份額",
+      "myContribution": "我的認購",
+      "share": "本筆預計份額",
+      "deadline": "截止時間",
+      "refundable": "可退金額",
+      "credit": "可提取餘額",
+      "claimable": "可領取",
+      "raising": "募資中",
+      "pending": "募資已滿，正在建池",
+      "refundOpen": "募資未完成，可退款",
+      "overtime": "建池超時，可退款"
+    },
     "curve": {
       "initPrice": "初始價格",
       "nowPrice": "目前價格",

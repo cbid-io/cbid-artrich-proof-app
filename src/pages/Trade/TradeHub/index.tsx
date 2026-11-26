@@ -28,7 +28,9 @@ import { useTradeHubExternalPool } from '@/pages/Trade/TradeHub/hooks/useTradeHu
 import { useTradeHubCooldown } from '@/pages/Trade/TradeHub/hooks/useTradeHubCooldown'
 import { CurveSection } from '@/pages/Trade/TradeHub/components/CurveSection'
 import { ActivityHoldersPanel } from '@/pages/Trade/TradeHub/components/ActivityHoldersPanel'
+import { FlapActionPanel } from '@/pages/Trade/TradeHub/components/FlapActionPanel'
 import { TradePanel } from '@/pages/Trade/TradeHub/components/TradePanel'
+import { useFlapSide } from '@/pages/Trade/TradeHub/hooks/useFlapSide'
 import { SimilarSidebar } from '@/pages/Trade/TradeHub/components/SimilarSidebar'
 import styles from './index.module.css'
 
@@ -46,13 +48,28 @@ export function TradeHub() {
   // 交易成功后 +1，扇出触发各数据 hook 重新拉取最新数据
   const [refreshKey, setRefreshKey] = useState(0)
 
-  const { symbolDetail, isTokenRoute, asset, token } = useTradeHubDetail({
+  const {
+    symbolDetail,
+    isTokenRoute,
+    asset: detailAsset,
+    token: detailToken,
+    detailLoading,
+  } = useTradeHubDetail({
     id,
     onIdChange: () => {
       setAmount('')
     },
     refreshKey,
   })
+  const flap = useFlapSide({
+    routeId: id,
+    amount,
+    setAmount,
+    refreshKey,
+    onChanged: () => setRefreshKey((k) => k + 1),
+  })
+  const asset = detailAsset ?? flap.asset
+  const token = detailToken || flap.tradeToken || ''
 
   const { curveState, feeBps, dex, antiSnipeSeconds } = useTradeHubCurve(token, refreshKey)
   // 发射后反狙击冷静期：期内禁止买入并倒计时
@@ -61,12 +78,14 @@ export function TradeHub() {
     antiSnipeSeconds,
   )
 
-  /** 未毕业（内盘）：优先 marketType === curve；缺省时看链上 launched */
-  const showGraduationProgress =
-    symbolDetail?.marketType != null && symbolDetail.marketType !== ''
+  const flapLaunched = flap.snapshot?.status === 2
+  /** 未建池：Flap 看 status；旧曲线代币仍看 marketType / launched */
+  const showGraduationProgress = flap.snapshot
+    ? !flapLaunched
+    : symbolDetail?.marketType != null && symbolDetail.marketType !== ''
       ? symbolDetail.marketType === SYMBOL_MARKET_CURVE
       : curveState?.launched !== true
-  const isLaunched = !showGraduationProgress
+  const isLaunched = flap.snapshot ? flapLaunched : !showGraduationProgress
 
   // 外盘行情图：优先详情里的 pair，缺省再链上 getPair（仅已毕业且无 pair 时查链）
   const { poolAddress: onchainPool, resolving: poolResolving } = useTradeHubExternalPool(
@@ -74,13 +93,16 @@ export function TradeHub() {
     dex,
     isLaunched && !symbolDetail?.pair,
   )
-  const poolAddress = symbolDetail?.pair || onchainPool
+  const flapPair =
+    flap.snapshot?.pair && !/^0x0{40}$/i.test(flap.snapshot.pair) ? flap.snapshot.pair : ''
+  const poolAddress = flapPair || symbolDetail?.pair || onchainPool
   const { est, estLoading, quoteBuy, quoteSell } = useTradeHubQuote(
     amount,
     side,
     token,
     curveState,
     dex,
+    flap.tradeToken,
   )
   const { account, maxAmount, submitting, withSlippage, onMax, onTrade } = useTradeHubTrading({
     token,
@@ -92,6 +114,10 @@ export function TradeHub() {
     feeBps,
     quoteBuy,
     quoteSell,
+    dexExecution:
+      flap.tradeToken && dex
+        ? { router: dex.router, wbnb: dex.wbnb, token: flap.tradeToken }
+        : null,
     refreshKey,
     onTraded: () => setRefreshKey((k) => k + 1),
   })
@@ -142,7 +168,7 @@ export function TradeHub() {
   }, [symbolDetail?.twitter, symbolDetail?.website, symbolDetail?.telegram, symbolDetail?.debox])
 
   // token 详情未返回前只显示加载，避免旧内容闪烁
-  if (isTokenRoute && !asset) {
+  if (isTokenRoute && !asset && (detailLoading || flap.resolving)) {
     return (
       <div className={styles.page}>
         <div style={{ display: 'flex', justifyContent: 'center', padding: '48px 0' }}>
@@ -166,14 +192,17 @@ export function TradeHub() {
     totalSupply != null ? Math.max(0, totalSupply - burned) : null
   const circulatingText = circulating != null ? formatNumber(circulating) : '-'
   const marketCapText = formatAmountBnb(symbolDetail?.marketCap)
-  const progressPct = toFiniteNumber(symbolDetail?.graduationProgress) ?? asset.progress
+  const progressPct =
+    flap.snapshot && flap.snapshot.status !== 2
+      ? flap.snapshot.progress
+      : (toFiniteNumber(symbolDetail?.graduationProgress) ?? asset.progress)
   const progressWidth = Math.max(0, Math.min(100, progressPct))
   const progressText = `${progressWidth.toFixed(2)}%`
   const raisedNum = toFiniteNumber(symbolDetail?.realBnbRaised)
   const targetNum = toFiniteNumber(symbolDetail?.graduationThreshold)
   const remainingNum =
     raisedNum != null && targetNum != null ? Math.max(0, targetNum - raisedNum) : null
-  const raiseBoard = {
+  const symbolRaiseBoard = {
     statusText: t('trade.raise.status'),
     raisedText: formatAmountBnb(symbolDetail?.realBnbRaised),
     targetText: formatAmountBnb(symbolDetail?.graduationThreshold),
@@ -181,10 +210,15 @@ export function TradeHub() {
     progressText,
     progressWidth,
   }
+  const raiseBoard = flap.board ?? symbolRaiseBoard
   const symbolText = asset.code.startsWith('$') ? asset.code : `$${asset.code}`
   const headSubText = symbolDetail?.name || asset.name || '-'
   const tokenAddress = asset.tokenAddress || ''
-  const creatorAddress = symbolDetail?.creator || ''
+  const creatorAddress =
+    symbolDetail?.creator ||
+    (flap.snapshot?.creator && !/^0x0{40}$/i.test(flap.snapshot.creator)
+      ? flap.snapshot.creator
+      : '')
   const tokenAddressText = tokenAddress ? shortenAddress(tokenAddress, 6) || '-' : '-'
   const creatorAddressText = creatorAddress ? shortenAddress(creatorAddress, 6) || '-' : '-'
   const tokenExplorerUrl = tokenAddress ? getAddressExplorerUrl(tokenAddress) : ''
@@ -394,24 +428,53 @@ export function TradeHub() {
 
         {/* 右侧：兑换 + 相似代币 */}
         <div className={styles.sideCol}>
-          <TradePanel
-            side={side}
-            onSwitchSide={switchSide}
-            amount={amount}
-            setAmount={setAmount}
-            maxAmount={maxAmount}
-            onMax={onMax}
-            slippage={slippage}
-            setSlippage={setSlippage}
-            est={est}
-            estLoading={estLoading}
-            withSlippage={withSlippage}
-            account={account}
-            submitting={submitting}
-            onTrade={onTrade}
-            cooldownActive={inCooldown}
-            cooldownText={remainingText}
-          />
+          {flap.resolving ? (
+            <div className={`${styles.card} ${styles.tradePanel}`}>
+              <Spin />
+            </div>
+          ) : flap.view?.replaceTrade ? (
+            <FlapActionPanel
+              view={flap.view}
+              amount={amount}
+              setAmount={setAmount}
+              onMax={flap.onMax}
+              account={account}
+              submitting={flap.submitting}
+              onAction={flap.onAction}
+            />
+          ) : (
+            <>
+              <TradePanel
+                side={side}
+                onSwitchSide={switchSide}
+                amount={amount}
+                setAmount={setAmount}
+                maxAmount={maxAmount}
+                onMax={onMax}
+                slippage={slippage}
+                setSlippage={setSlippage}
+                est={est}
+                estLoading={estLoading}
+                withSlippage={withSlippage}
+                account={account}
+                submitting={submitting}
+                onTrade={onTrade}
+                cooldownActive={inCooldown}
+                cooldownText={remainingText}
+              />
+              {flap.view ? (
+                <FlapActionPanel
+                  view={flap.view}
+                  amount={amount}
+                  setAmount={setAmount}
+                  onMax={flap.onMax}
+                  account={account}
+                  submitting={flap.submitting}
+                  onAction={flap.onAction}
+                />
+              ) : null}
+            </>
+          )}
 
           <SimilarSidebar
             items={similarRows}

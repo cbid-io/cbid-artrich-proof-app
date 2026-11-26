@@ -18,6 +18,8 @@ export function useTradeHubQuote(
   token: string,
   curveState: CurveState | null,
   dex: DexConfig | null,
+  /** 已建池的 Flap 代币。有值时报价走交易对，不再走旧曲线 */
+  forceDexToken: string | null = null,
 ) {
   const { run: quoteBuy } = useQuoteBuy()
   const { run: quoteSell } = useQuoteSell()
@@ -37,16 +39,19 @@ export function useTradeHubQuote(
     const timer = setTimeout(async () => {
       try {
         const amt = parseTokenAmount(amount, 18)
+        const quoteToken = forceDexToken || token
         const out =
-          curveState?.launched && dex
-            ? await getAmountsOut(
-                dex.router,
-                amt,
-                side === 'buy' ? [dex.wbnb, token] : [token, dex.wbnb],
-              )
-            : side === 'buy'
-              ? await quoteBuy(token, amt)
-              : await quoteSell(token, amt)
+          forceDexToken && !dex
+            ? null
+            : (forceDexToken || curveState?.launched) && dex
+              ? await getAmountsOut(
+                  dex.router,
+                  amt,
+                  side === 'buy' ? [dex.wbnb, quoteToken] : [quoteToken, dex.wbnb],
+                )
+              : side === 'buy'
+                ? await quoteBuy(token, amt)
+                : await quoteSell(token, amt)
         if (!cancelled) setEst(out)
       } catch {
         if (!cancelled) setEst(null)
@@ -58,7 +63,7 @@ export function useTradeHubQuote(
       cancelled = true
       clearTimeout(timer)
     }
-  }, [amount, side, token, curveState, dex, quoteBuy, quoteSell, getAmountsOut])
+  }, [amount, side, token, curveState, dex, forceDexToken, quoteBuy, quoteSell, getAmountsOut])
 
   return { est, estLoading, quoteBuy, quoteSell }
 }

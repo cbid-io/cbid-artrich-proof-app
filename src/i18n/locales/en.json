@@ -335,6 +335,24 @@
       "target": "Target",
       "remaining": "Remaining"
     },
+    "flap": {
+      "contribute": "Contribute",
+      "retry": "Retry Launch",
+      "refund": "Refund",
+      "withdraw": "Withdraw Credit",
+      "claim": "Claim",
+      "claimCreator": "Claim Creator Share",
+      "myContribution": "My Contribution",
+      "share": "Estimated Share",
+      "deadline": "Deadline",
+      "refundable": "Refundable",
+      "credit": "Withdrawable",
+      "claimable": "Claimable",
+      "raising": "Raising",
+      "pending": "Raise filled, launching pool",
+      "refundOpen": "Raise unfinished, refund open",
+      "overtime": "Launch timed out, refund open"
+    },
     "curve": {
       "initPrice": "Initial Price",
       "nowPrice": "Current Price",

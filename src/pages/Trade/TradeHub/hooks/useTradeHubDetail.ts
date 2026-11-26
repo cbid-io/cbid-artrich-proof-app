@@ -16,7 +16,7 @@ interface UseTradeHubDetailOptions {
 
 /** 拉取 Symbol 详情并映射为交易页展示资产 */
 export function useTradeHubDetail({ id, onIdChange, refreshKey = 0 }: UseTradeHubDetailOptions) {
-  const { run: fetchSymbolDetail, data: symbolDetail } = useSymbolDetail()
+  const { run: fetchSymbolDetail, data: symbolDetail, loading: detailLoading } = useSymbolDetail()
 
   const isTokenRoute = TOKEN_ADDRESS_RE.test(id ?? '')
 
@@ -40,5 +40,5 @@ export function useTradeHubDetail({ id, onIdChange, refreshKey = 0 }: UseTradeHu
 
   const token = asset?.tokenAddress ?? ''
 
-  return { symbolDetail, isTokenRoute, asset, token }
+  return { symbolDetail, isTokenRoute, asset, token, detailLoading }
 }

@@ -334,6 +334,24 @@
       "target": "目标",
       "remaining": "剩余"
     },
+    "flap": {
+      "contribute": "认购",
+      "retry": "重试建池",
+      "refund": "退款",
+      "withdraw": "提取余额",
+      "claim": "领取",
+      "claimCreator": "领取创建者份额",
+      "myContribution": "我的认购",
+      "share": "本笔预计份额",
+      "deadline": "截止时间",
+      "refundable": "可退金额",
+      "credit": "可提取余额",
+      "claimable": "可领取",
+      "raising": "募资中",
+      "pending": "募资已满，正在建池",
+      "refundOpen": "募资未完成，可退款",
+      "overtime": "建池超时，可退款"
+    },
     "curve": {
       "initPrice": "初始价格",
       "nowPrice": "当前价格",

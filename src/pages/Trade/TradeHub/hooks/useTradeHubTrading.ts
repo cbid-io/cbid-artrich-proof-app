@@ -7,6 +7,8 @@ import { useSell } from '@/contracts/RwaTradingHub/hooks/useSell'
 import { useApprove } from '@/contracts/RwaToken/hooks/useApprove'
 import { useAllowance } from '@/contracts/RwaToken/hooks/useAllowance'
 import { useBalanceOf } from '@/contracts/RwaToken/hooks/useBalanceOf'
+import { useGetAmountsOut } from '@/contracts/PancakeRouter/hooks/useGetAmountsOut'
+import { usePancakeSwap } from '@/contracts/PancakeRouter/hooks/usePancakeSwap'
 import { useWallet } from '@/wallet/useWallet'
 import { useTxNotify } from '@/hooks/useTxNotify'
 import { CONTRACT_ADDRESS } from '@/config'
@@ -29,6 +31,8 @@ interface UseTradeHubTradingOptions {
   feeBps: FeeBps
   quoteBuy: (token: string, amount: bigint) => Promise<bigint>
   quoteSell: (token: string, amount: bigint) => Promise<bigint>
+  /** 已建池的 Flap 代币走交易对兑换，不再调用旧曲线 */
+  dexExecution?: { router: string; wbnb: string; token: string } | null
   /** 刷新序号：交易成功后由外部 +1，用于重算余额/Max */
   refreshKey?: number
   /** 交易成功回调：用于触发全页数据刷新 */
@@ -46,6 +50,7 @@ export function useTradeHubTrading({
   feeBps,
   quoteBuy,
   quoteSell,
+  dexExecution = null,
   refreshKey = 0,
   onTraded,
 }: UseTradeHubTradingOptions) {
@@ -57,6 +62,8 @@ export function useTradeHubTrading({
   const { run: approve } = useApprove()
   const { run: getAllowance } = useAllowance()
   const { run: getBalanceOf } = useBalanceOf()
+  const { run: getAmountsOut } = useGetAmountsOut()
+  const { run: swapOnDex } = usePancakeSwap()
   const { notifyTxSuccess, notifyTxError } = useTxNotify()
 
   const [submitting, setSubmitting] = useState(false)
@@ -125,10 +132,42 @@ export function useTradeHubTrading({
       return
     }
 
-    const tradeToken = token
+    const tradeToken = dexExecution?.token || token
     const hub = CONTRACT_ADDRESS.RWA_TRADING_HUB
     setSubmitting(true)
     try {
+      if (dexExecution) {
+        const spent = parseTokenAmount(amount, 18)
+        const path =
+          side === 'buy'
+            ? [dexExecution.wbnb, dexExecution.token]
+            : [dexExecution.token, dexExecution.wbnb]
+        let minOut = 0n
+        try {
+          minOut = withSlippage(await getAmountsOut(dexExecution.router, spent, path))
+        } catch {
+          // 无法预估时不设滑点保护
+        }
+        if (side === 'sell') {
+          const allowance = await getAllowance(dexExecution.token, account, dexExecution.router)
+          if (allowance < spent) {
+            message.info(t('trade.msg.approving'))
+            await approve(dexExecution.token, dexExecution.router, spent)
+          }
+        }
+        const receipt = await swapOnDex({
+          router: dexExecution.router,
+          side,
+          amount: spent,
+          amountOutMin: minOut,
+          path,
+          to: account,
+        })
+        if (receipt?.hash) notifyTxSuccess(receipt.hash)
+        setAmount('')
+        onTraded?.()
+        return
+      }
       if (side === 'buy') {
         // 买入：amount 为投入的 BNB
         const bnbIn = parseTokenAmount(amount, 18)

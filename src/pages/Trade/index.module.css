@@ -17,18 +17,17 @@
   gap: 10px;
   min-width: 0;
   cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
-  border-radius: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
   overflow: hidden;
   padding-bottom: 12px;
-  background: color-mix(in srgb, var(--bg-card) 55%, transparent);
-  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  background: #101111;
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--gold-soft, #d9b25f) 28%, var(--border));
-  background: color-mix(in srgb, var(--bg-card) 85%, transparent);
+  border-color: var(--lime-border);
+  background: #141515;
 }
 
 .visual {
@@ -36,6 +35,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: 0;
+  border-bottom: 1px solid var(--line);
   overflow: hidden;
   background: #0a0a0a;
   flex-shrink: 0;
@@ -85,7 +85,8 @@
   justify-content: flex-start;
   gap: 6px;
   padding: 6px 10px;
-  color: #52c41a;
+  color: var(--lime);
+  font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -95,7 +96,7 @@
 .valuationLabel {
   flex-shrink: 0;
   text-transform: uppercase;
-  color: rgba(82, 196, 26, 0.65);
+  color: var(--lime-dim);
 }
 
 .valuationAmount {
@@ -118,7 +119,7 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.02em;
-  color: rgba(82, 196, 26, 0.65);
+  color: var(--lime-dim);
 }
 
 .liveBadge {
@@ -129,10 +130,11 @@
   align-items: center;
   gap: 5px;
   padding: 4px 8px;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.72);
-  border: 1px solid rgba(82, 196, 26, 0.55);
-  color: #52c41a;
+  border-radius: 2px;
+  background: #0c0d0d;
+  border: 1px solid var(--line);
+  color: var(--lime);
+  font-family: var(--mono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -144,20 +146,20 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #52c41a;
-  box-shadow: 0 0 0 0 rgba(82, 196, 26, 0.6);
+  background: var(--lime);
+  box-shadow: 0 0 0 0 rgba(208, 255, 0, 0.6);
   animation: pulse 1.8s infinite;
 }
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(82, 196, 26, 0.55);
+    box-shadow: 0 0 0 0 rgba(208, 255, 0, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(82, 196, 26, 0);
+    box-shadow: 0 0 0 6px rgba(208, 255, 0, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(82, 196, 26, 0);
+    box-shadow: 0 0 0 0 rgba(208, 255, 0, 0);
   }
 }
 
@@ -236,6 +238,7 @@
 }
 
 .metricValue {
+  font-family: var(--mono);
   font-size: inherit;
   font-weight: inherit;
   color: var(--text-h);
@@ -258,13 +261,14 @@
   top: 8px;
   right: 8px;
   z-index: 3;
-  width: 52px;
-  height: 52px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.55);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #0c0d0d;
+  box-shadow: none;
   pointer-events: none;
 }
 
@@ -287,7 +291,7 @@
 }
 
 .ringFill {
-  stroke: var(--gold);
+  stroke: var(--lime);
   stroke-linecap: round;
   transition: stroke-dasharray 0.25s ease;
 }
@@ -295,12 +299,13 @@
 .ringText {
   position: relative;
   z-index: 1;
-  font-size: 11px;
+  font-family: var(--mono);
+  font-size: 9px;
   font-weight: 700;
   color: #fff;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .graduatedBadge {
@@ -308,17 +313,52 @@
   top: 8px;
   right: 8px;
   z-index: 3;
-  width: 52px;
-  height: 52px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.55);
-  color: #52c41a;
-  font-size: 32px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #0c0d0d;
+  color: var(--lime);
+  font-size: 18px;
   line-height: 1;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  box-shadow: none;
   pointer-events: none;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 0 10px;
+  min-width: 0;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 4px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #0c0d0d;
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+}
+
+.progressValue {
+  flex-shrink: 0;
+  color: var(--lime);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 .footer {
@@ -396,9 +436,9 @@
 /* ---- 表格视图（对齐排行榜） ---- */
 .boardWrap {
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #101111;
 }
 
 .board {
@@ -422,7 +462,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -432,12 +472,13 @@
 }
 
 .row:not(.head):hover {
-  background: var(--bg-card-hover);
+  background: #141515;
 }
 
 .head {
-  background: var(--bg-elev);
-  font-size: 13px;
+  background: #0c0d0d;
+  font-family: var(--mono);
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-dim);
   letter-spacing: 0.02em;
@@ -490,10 +531,11 @@
 
 .creatorAvatar {
   flex-shrink: 0;
-  background: color-mix(in srgb, var(--bg-inset) 70%, var(--text-dim) 30%) !important;
+  background: #0c0d0d !important;
   color: var(--text-dim) !important;
   font-size: 10px !important;
-  border: 1px solid color-mix(in srgb, var(--border-strong, var(--border)) 70%, transparent);
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
 }
 
 .creatorText {
@@ -502,6 +544,7 @@
 }
 
 .val {
+  font-family: var(--mono);
   font-size: 13px;
   color: var(--text-h);
   font-variant-numeric: tabular-nums;
@@ -509,11 +552,11 @@
 }
 
 .val.up {
-  color: #52c41a;
+  color: var(--up);
 }
 
 .val.down {
-  color: #ff4d4f;
+  color: var(--down);
 }
 
 .val.flat {
@@ -533,10 +576,10 @@
 .bar {
   width: 50%;
   height: 8px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--gold-border, var(--gold)) 55%, transparent);
-  background: color-mix(in srgb, var(--bg-inset) 88%, var(--gold) 12%);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: #0c0d0d;
+  box-shadow: none;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -544,25 +587,27 @@
 .fill {
   display: block;
   height: 100%;
-  border-radius: 999px;
-  background: var(--gold-grad);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 2px;
+  background: var(--lime);
+  box-shadow: none;
 }
 
 .progressText {
   width: 50%;
   font-size: 11px;
   line-height: 1;
-  color: var(--gold-soft, var(--gold));
+  font-family: var(--mono);
+  color: var(--lime);
   text-align: center;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
 
 .graduated {
+  font-family: var(--mono);
   font-size: 13px;
   font-weight: 600;
-  color: #52c41a;
+  color: var(--lime);
   font-variant-numeric: tabular-nums;
 }
 
@@ -579,9 +624,9 @@
   }
 
   .card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #101111;
   }
 }
 

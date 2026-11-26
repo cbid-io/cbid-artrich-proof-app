@@ -105,10 +105,11 @@ export function Library() {
 
   return (
     <div className={styles.page}>
-      <SectionHeader title={t('menu.library')} sub="Genesis Collection" />
+      <SectionHeader plain title={t('menu.library')} sub="Genesis Collection" />
 
       <div className={styles.toolbar}>
         <Segmented
+          className={styles.filters}
           value="all"
           options={[{ label: t('common.all'), value: 'all' }]}
         />

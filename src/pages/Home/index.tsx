@@ -11,8 +11,6 @@ import { SectionHeader } from '@/components/SectionHeader'
 import { useRecommendGoods } from '@/api/mall/hooks/useRecommendGoods'
 import { useRecommendSymbols } from '@/api/symbol/hooks/useRecommendSymbols'
 import { toSymbolGridCoin } from '@/utils/symbolGridCoin'
-import { formatHkd } from '@/utils/format'
-import { hueFromNumber, toPrice } from '@/utils/artwork'
 import { ROUTE_PATHS } from '@/router/routes'
 import type { HeroLot } from './components/Hero'
 import styles from './index.module.css'
@@ -43,20 +41,6 @@ export function Home() {
     () => (recommendList ?? []).slice(0, FEATURED_ASSET_LIMIT),
     [recommendList],
   )
-  const heroLots = useMemo<HeroLot[]>(
-    () =>
-      featuredAssets.map((goods) => ({
-        id: goods.number,
-        title: goods.title,
-        catalogText: `NO. ${goods.number}`,
-        eraText: goods.era?.trim() ?? '',
-        priceText: formatHkd(toPrice(goods.nowPrice)),
-        coverImageSrc: goods.image || goods.smallImage,
-        hue: hueFromNumber(goods.number),
-        detailPath: `${ROUTE_PATHS.ART}/${encodeURIComponent(goods.nftContractAddress ?? '-')}/${goods.nftTokenId ?? 0}`,
-      })),
-    [featuredAssets],
-  )
   const graduatedLabel = t('leaderboard.graduated')
   const featuredCoins = useMemo(
     () =>
@@ -65,12 +49,26 @@ export function Home() {
         .map((item) => toSymbolGridCoin(item, graduatedLabel)),
     [symbolList, graduatedLabel],
   )
+  const heroLots = useMemo<HeroLot[]>(
+    () =>
+      featuredCoins.map((coin) => ({
+        id: coin.id,
+        title: coin.nameText,
+        catalogText: coin.token,
+        eraText: `24H ${coin.change24hText}`,
+        priceText: coin.marketCapText,
+        coverImageSrc: coin.coverImageSrc,
+        hue: coin.hue,
+        detailPath: `${ROUTE_PATHS.TRADE}/${encodeURIComponent(coin.id)}`,
+      })),
+    [featuredCoins],
+  )
   const showFeaturedLoading = recommendLoading && featuredAssets.length === 0
   const showCoinLoading = symbolLoading && featuredCoins.length === 0
 
   return (
     <div className={styles.page}>
-      <Hero lots={heroLots} lotsLoading={showFeaturedLoading} />
+      <Hero lots={heroLots} lotsLoading={showCoinLoading} />
 
       <AppreciationSection />
 
@@ -121,23 +119,7 @@ export function Home() {
                     showMaMark={false}
                     className={styles.coinCover}
                   />
-                  {coin.isCurve ? (
-                    coin.progress ? (
-                      <span className={styles.ringBadge} title={coin.progress.text}>
-                        <svg className={styles.ringSvg} viewBox="0 0 36 36" aria-hidden>
-                          <circle className={styles.ringTrack} cx="18" cy="18" r="14" />
-                          <circle
-                            className={styles.ringFill}
-                            cx="18"
-                            cy="18"
-                            r="14"
-                            strokeDasharray={`${coin.progressDash} 87.96`}
-                          />
-                        </svg>
-                        <span className={styles.ringText}>{coin.progressRingText}</span>
-                      </span>
-                    ) : null
-                  ) : (
+                  {coin.isCurve ? null : (
                     <span className={styles.graduatedBadge} title={coin.graduatedText ?? undefined}>
                       <CheckCircleFilled />
                     </span>
@@ -192,6 +174,17 @@ export function Home() {
                     {coin.age}
                   </span>
                 </div>
+                {coin.progress ? (
+                  <div className={styles.progressRow} title={coin.progress.text}>
+                    <span className={styles.progressTrack}>
+                      <span
+                        className={styles.progressFill}
+                        style={{ width: `${coin.progress.width}%` }}
+                      />
+                    </span>
+                    <span className={styles.progressValue}>{coin.progress.text}</span>
+                  </div>
+                ) : null}
               </article>
             ))
           )}

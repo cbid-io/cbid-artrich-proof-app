@@ -15,6 +15,9 @@
 }
 
 .connectBtn {
+  --btn-cut: 8px;
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -22,9 +25,9 @@
   gap: 6px;
   height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--lime);
-  border-radius: 6px;
-  background: var(--lime-ink);
+  border: none;
+  border-radius: 0;
+  background: transparent;
   color: var(--lime);
   font-size: 13px;
   font-weight: 600;
@@ -32,16 +35,45 @@
   letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  clip-path: polygon(
+    var(--btn-cut) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut)),
+    calc(100% - var(--btn-cut)) 100%,
+    0 100%,
+    0 var(--btn-cut)
+  );
 }
 
-.connectBtn:hover {
-  border-color: var(--lime);
+.connectBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--lime);
+}
+
+.connectBtn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--lime-ink);
+  clip-path: polygon(
+    calc(var(--btn-cut) - 2px) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut) + 2px),
+    calc(100% - var(--btn-cut) + 2px) 100%,
+    0 100%,
+    0 calc(var(--btn-cut) - 2px)
+  );
+}
+
+.connectBtn:hover::after {
   background: var(--lime-bg);
-  color: var(--lime);
 }
 
-.connectBtn:active {
+.connectBtn:active::after {
   background: var(--bg-inset);
 }
 
@@ -58,24 +90,36 @@
 }
 
 .connectBtnBlock {
+  --btn-cut: 10px;
   width: 100%;
   height: 46px;
   padding: 0 16px;
   gap: 8px;
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius-sm);
+  border: none;
   background: var(--gold-grad);
   color: #1a150c;
   font-family: var(--sans);
   font-size: 16px;
   font-weight: 700;
-  box-shadow: var(--shadow-gold);
-  transition: filter 0.15s, box-shadow 0.15s;
+  box-shadow: none;
+  filter: none;
+  clip-path: polygon(
+    var(--btn-cut) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut)),
+    calc(100% - var(--btn-cut)) 100%,
+    0 100%,
+    0 var(--btn-cut)
+  );
+}
+
+.connectBtnBlock::before,
+.connectBtnBlock::after {
+  display: none;
 }
 
 .connectBtnBlock:hover {
   filter: brightness(1.06);
-  border-color: var(--gold-border);
   background: var(--gold-grad);
   color: #1a150c;
 }

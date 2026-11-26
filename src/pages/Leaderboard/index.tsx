@@ -58,7 +58,7 @@ export function Leaderboard() {
 
   return (
     <div className={styles.page}>
-      <SectionHeader title={t('menu.leaderboard')} sub={t('leaderboard.sub')} />
+      <SectionHeader plain title={t('menu.leaderboard')} sub={t('leaderboard.sub')} />
 
       <div className={styles.boardWrap}>
         <div className={styles.board}>

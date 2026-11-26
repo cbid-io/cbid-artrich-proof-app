@@ -12,8 +12,59 @@
   flex-wrap: wrap;
 }
 
+.filters {
+  background: #101111;
+  border: 1px solid var(--line);
+  padding: 4px;
+}
+
+.filters :global(.ant-segmented-item),
+.filters :global(.ant-segmented-thumb) {
+  border-radius: 0;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+.filters :global(.ant-segmented-item) {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.filters :global(.ant-segmented-item-selected),
+.filters :global(.ant-segmented-thumb) {
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 700;
+}
+
+.filters :global(.ant-segmented-item-label) {
+  min-height: 28px;
+  line-height: 28px;
+}
+
 .search {
   width: 260px;
+  height: 40px;
+  background: #101111;
+  border-color: var(--line);
+}
+
+.search:hover,
+.search:global(.ant-input-affix-wrapper-focused) {
+  border-color: var(--lime-border);
+  background: #101111;
+}
+
+.search :global(.ant-input) {
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 13px;
+  background: transparent;
+}
+
+.search :global(.ant-input::placeholder) {
+  color: var(--text-dim);
 }
 
 .grid {

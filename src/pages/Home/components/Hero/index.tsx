@@ -25,7 +25,7 @@ interface HeroProps {
 
 const ROTATE_MS = 4500
 
-/** 首页主视觉：左侧主张，右侧一次展示一件精选资产并自动轮播 */
+/** 首页主视觉：左侧主张，右侧一次展示一只精选代币并自动轮播 */
 export function Hero({ lots, lotsLoading }: HeroProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -98,7 +98,7 @@ export function Hero({ lots, lotsLoading }: HeroProps) {
           onBlur={() => setPaused(false)}
         >
           <div className={styles.boardHead}>
-            <span>{t('home.featured')}</span>
+            <span>{t('home.featuredCoins')}</span>
             <span className={styles.boardMeta}>
               {pagerText ? <span className={styles.pager}>{pagerText}</span> : null}
               {dots.length > 1

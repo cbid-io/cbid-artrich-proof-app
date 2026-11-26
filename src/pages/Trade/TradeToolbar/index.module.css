@@ -11,9 +11,9 @@
   gap: 4px;
   height: 40px;
   padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #101111;
   min-width: 0;
   overflow-x: auto;
 }
@@ -23,12 +23,23 @@
   align-items: center;
   height: 32px;
   padding: 0 12px;
+  --btn-cut: 7px;
   border: none;
-  border-radius: 8px;
+  border-radius: 0;
   background: transparent;
   color: var(--text-dim);
-  font-size: 13px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
   white-space: nowrap;
+  clip-path: polygon(
+    var(--btn-cut) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut)),
+    calc(100% - var(--btn-cut)) 100%,
+    0 100%,
+    0 var(--btn-cut)
+  );
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
@@ -37,10 +48,11 @@
   color: var(--text-h);
 }
 
-.filterTabActive {
-  background: #2a2830;
-  color: var(--text-h);
-  font-weight: 600;
+.filterTabActive,
+.filterTabActive:hover {
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 700;
 }
 
 .viewSwitch {
@@ -52,9 +64,9 @@
   padding: 4px;
   margin-left: auto;
   flex: 0 0 auto;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #101111;
 }
 
 .viewBtn {
@@ -63,12 +75,23 @@
   gap: 6px;
   height: 32px;
   padding: 0 12px;
+  --btn-cut: 7px;
   border: none;
-  border-radius: 8px;
+  border-radius: 0;
   background: transparent;
   color: var(--text-dim);
-  font-size: 13px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  clip-path: polygon(
+    var(--btn-cut) 0,
+    100% 0,
+    100% calc(100% - var(--btn-cut)),
+    calc(100% - var(--btn-cut)) 100%,
+    0 100%,
+    0 var(--btn-cut)
+  );
   transition: background 0.15s, color 0.15s;
 }
 
@@ -76,10 +99,11 @@
   color: var(--text-h);
 }
 
-.viewActive {
-  background: #2a2830;
-  color: var(--text-h);
-  font-weight: 600;
+.viewActive,
+.viewActive:hover {
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 700;
 }
 
 @media (max-width: 640px) {

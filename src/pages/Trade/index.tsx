@@ -49,7 +49,7 @@ export function Trade() {
 
   return (
     <div className={styles.page}>
-      <SectionHeader title={t('menu.trade')} sub={t('trade.sub')} />
+      <SectionHeader plain title={t('menu.trade')} sub={t('trade.sub')} />
 
       <TradeToolbar
         filterTab={filterTab}
@@ -86,23 +86,7 @@ export function Trade() {
                     <span className={styles.valuationLabel}>{'BONUS'}</span>
                   </div>
                   <div className={styles.chartOverlay} />
-                  {coin.isCurve ? (
-                    coin.progress ? (
-                      <span className={styles.ringBadge} title={coin.progress.text}>
-                        <svg className={styles.ringSvg} viewBox="0 0 36 36" aria-hidden>
-                          <circle className={styles.ringTrack} cx="18" cy="18" r="14" />
-                          <circle
-                            className={styles.ringFill}
-                            cx="18"
-                            cy="18"
-                            r="14"
-                            strokeDasharray={`${coin.progressDash} 87.96`}
-                          />
-                        </svg>
-                        <span className={styles.ringText}>{coin.progressRingText}</span>
-                      </span>
-                    ) : null
-                  ) : (
+                  {coin.isCurve ? null : (
                     <span className={styles.graduatedBadge} title={coin.graduatedText ?? undefined}>
                       <CheckCircleFilled />
                     </span>
@@ -153,6 +137,17 @@ export function Trade() {
                     {coin.age}
                   </span>
                 </div>
+                {coin.progress ? (
+                  <div className={styles.progressRow} title={coin.progress.text}>
+                    <span className={styles.progressTrack}>
+                      <span
+                        className={styles.progressFill}
+                        style={{ width: `${coin.progress.width}%` }}
+                      />
+                    </span>
+                    <span className={styles.progressValue}>{coin.progress.text}</span>
+                  </div>
+                ) : null}
               </article>
             ))}
           </div>

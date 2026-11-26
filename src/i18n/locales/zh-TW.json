@@ -50,11 +50,32 @@
     "docs": "開發者文檔",
     "building": "正在開發應用？",
     "contact": "聯繫我們",
-    "token": "創建代幣",
-    "tokenBadge": "內盤發射",
     "pool": "建池發行",
     "poolBadge": "直接入池",
-    "count": "{{count}} 個小程式"
+    "count": "{{count}} 個小程式",
+    "items": {
+      "celadon-pool": {
+        "coverName": "青瓷",
+        "coverTagline": "瓷器入池",
+        "coverSlogan": "創建 / 建池 / 交易",
+        "title": "Celadon 瓷器建池",
+        "description": "瓷器藏品直接入池的發行模版，提高營銷流動性佔比，適合上線後立刻開始交易。"
+      },
+      "scroll-pool": {
+        "coverName": "手卷",
+        "coverTagline": "書畫入池",
+        "coverSlogan": "創建 / 建池 / 交易",
+        "title": "Scroll 書畫建池",
+        "description": "書畫藏品直接入池的發行模版，分紅與營銷並重，適合手卷和立軸對外流通。"
+      },
+      "lot-pool": {
+        "coverName": "拍品",
+        "coverTagline": "拍賣入池",
+        "coverSlogan": "創建 / 建池 / 交易",
+        "title": "Lot 拍賣建池",
+        "description": "拍品直接入池的發行模版，提高銷毀比例，適合單件高價值藝術品完成拍賣後發行。"
+      }
+    }
   },
   "bottomNav": {
     "label": "底部導航",
@@ -189,7 +210,6 @@
   },
   "launchpad": {
     "title": "發射代幣",
-    "launchModePlaceholder": "請選擇",
     "usingMiniProgram": "使用小程式：{{name}}",
     "pickMiniProgram": "挑選小程式",
     "marketCapNow": "目前市值",

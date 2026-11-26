@@ -1,42 +1,36 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { FileTextOutlined } from '@ant-design/icons'
 import { ROUTE_PATHS } from '@/router/routes'
 import type { LaunchpadLocationState } from '@/pages/Launchpad/types'
-import { MINI_PROGRAMS, type MiniProgramKind } from './mock'
+import { MINI_PROGRAMS } from './mock'
 import styles from './index.module.css'
 
-/** 小程序：按创建代币 / 建池发行两类展示本地列表 */
+/** 小程序：只展示建池发行、直接入池 */
 export function MiniProgram() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const [kind, setKind] = useState<MiniProgramKind>('pool')
 
   const view = useMemo(() => {
-    const items = MINI_PROGRAMS.filter((item) => item.kind === kind).map((item) => ({
+    const items = MINI_PROGRAMS.map((item) => ({
       ...item,
-      badgeText: t(item.kind === 'token' ? 'miniProgram.tokenBadge' : 'miniProgram.poolBadge'),
+      coverName: t(`miniProgram.items.${item.id}.coverName`),
+      coverTagline: t(`miniProgram.items.${item.id}.coverTagline`),
+      coverSlogan: t(`miniProgram.items.${item.id}.coverSlogan`),
+      title: t(`miniProgram.items.${item.id}.title`),
+      description: t(`miniProgram.items.${item.id}.description`),
+      badgeText: t('miniProgram.poolBadge'),
     }))
     return {
       countText: t('miniProgram.count', { count: items.length }),
-      tabs: [
-        {
-          id: 'pool' as const,
-          label: t('miniProgram.pool'),
-          badge: t('miniProgram.poolBadge'),
-          active: kind === 'pool',
-        },
-        {
-          id: 'token' as const,
-          label: t('miniProgram.token'),
-          badge: t('miniProgram.tokenBadge'),
-          active: kind === 'token',
-        },
-      ],
+      tab: {
+        label: t('miniProgram.pool'),
+        badge: t('miniProgram.poolBadge'),
+      },
       items,
     }
-  }, [kind, t])
+  }, [t])
 
   return (
     <div className={styles.page}>
@@ -67,21 +61,10 @@ export function MiniProgram() {
 
       <div className={styles.toolbar}>
         <div className={styles.filters} role="tablist">
-          {view.tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={tab.active}
-              className={tab.active ? `${styles.filter} ${styles.filterActive}` : styles.filter}
-              onClick={() => setKind(tab.id)}
-            >
-              <span>{tab.label}</span>
-              <span className={tab.id === 'pool' ? `${styles.tabBadge} ${styles.tabBadgePool}` : styles.tabBadge}>
-                {tab.badge}
-              </span>
-            </button>
-          ))}
+          <button type="button" role="tab" aria-selected className={`${styles.filter} ${styles.filterActive}`}>
+            <span>{view.tab.label}</span>
+            <span className={`${styles.tabBadge} ${styles.tabBadgePool}`}>{view.tab.badge}</span>
+          </button>
         </div>
         <span className={styles.count}>{view.countText}</span>
       </div>
@@ -96,7 +79,6 @@ export function MiniProgram() {
               const state: LaunchpadLocationState = {
                 launchForm: item.launch,
                 miniProgramName: item.title,
-                launchMode: item.kind === 'token' ? 'curve' : 'pool',
               }
               navigate(ROUTE_PATHS.LAUNCHPAD, { state })
             }}
@@ -114,11 +96,7 @@ export function MiniProgram() {
                 <GavelMark small />
               </span>
               <h2>{item.title}</h2>
-              <span
-                className={
-                  item.kind === 'pool' ? `${styles.kindBadge} ${styles.kindBadgePool}` : styles.kindBadge
-                }
-              >
+              <span className={`${styles.kindBadge} ${styles.kindBadgePool}`}>
                 {item.badgeText}
               </span>
             </div>

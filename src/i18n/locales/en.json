@@ -50,12 +50,33 @@
     "docs": "Developer Docs",
     "building": "Building an app?",
     "contact": "Contact us",
-    "token": "Create Token",
-    "tokenBadge": "Internal Launch",
     "pool": "Pool Launch",
     "poolBadge": "Direct to Pool",
     "count_one": "{{count}} mini program",
-    "count_other": "{{count}} mini programs"
+    "count_other": "{{count}} mini programs",
+    "items": {
+      "celadon-pool": {
+        "coverName": "celadon",
+        "coverTagline": "Porcelain pool",
+        "coverSlogan": "Create / Pool / Trade",
+        "title": "Celadon Porcelain Pool",
+        "description": "A direct-to-pool template for porcelain. It raises the marketing and liquidity share so trading can start as soon as it goes live."
+      },
+      "scroll-pool": {
+        "coverName": "scroll",
+        "coverTagline": "Painting pool",
+        "coverSlogan": "Create / Pool / Trade",
+        "title": "Scroll Painting Pool",
+        "description": "A direct-to-pool template for calligraphy and painting. Dividends and marketing carry similar weight, for handscrolls and hanging scrolls in open circulation."
+      },
+      "lot-pool": {
+        "coverName": "lot",
+        "coverTagline": "Auction pool",
+        "coverSlogan": "Create / Pool / Trade",
+        "title": "Lot Auction Pool",
+        "description": "A direct-to-pool template for auction lots. It raises the burn share, for a single high-value work issued after the sale."
+      }
+    }
   },
   "bottomNav": {
     "label": "Bottom navigation",
@@ -190,7 +211,6 @@
   },
   "launchpad": {
     "title": "Launch Token",
-    "launchModePlaceholder": "Select",
     "usingMiniProgram": "Using mini program: {{name}}",
     "pickMiniProgram": "Pick a Mini Program",
     "marketCapNow": "Current Market Cap",

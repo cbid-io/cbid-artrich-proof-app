@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Form, Select } from 'antd'
+import { Form } from 'antd'
 import { RightOutlined } from '@ant-design/icons'
 import type { Rule } from 'antd/es/form'
 import { ROUTE_PATHS } from '@/router/routes'
@@ -10,7 +10,6 @@ import { useWallet } from '@/wallet/useWallet'
 import {
   DEFAULT_LAUNCH_FORM_VALUES,
   type LaunchFormValues,
-  type LaunchMode,
   type LaunchpadLocationState,
 } from '@/pages/Launchpad/types'
 import { useArtworkDetail } from '@/pages/Launchpad/hooks/useArtworkDetail'
@@ -30,15 +29,6 @@ export function Launchpad() {
   const [cleared, setCleared] = useState(false)
   const locationState = location.state as LaunchpadLocationState | null
   const launchDraft = locationState?.launchDraft
-  const carriedLaunchMode = launchDraft?.launchMode ?? locationState?.launchMode
-  const [launchMode, setLaunchMode] = useState<LaunchMode | undefined>(carriedLaunchMode)
-  const launchModeOptions = useMemo(
-    () => [
-      { value: 'pool' as const, label: `${t('miniProgram.pool')} · ${t('miniProgram.poolBadge')}` },
-      { value: 'curve' as const, label: `${t('miniProgram.token')} · ${t('miniProgram.tokenBadge')}` },
-    ],
-    [t],
-  )
   const launchPreset = launchDraft ? undefined : locationState?.launchForm
   const templateHint = useMemo(() => {
     const name = (launchDraft?.miniProgramName ?? locationState?.miniProgramName)?.trim()
@@ -70,10 +60,6 @@ export function Launchpad() {
 
   const allocTotal = marketing + dividend + burn
   const allocValid = allocTotal === 100
-
-  useEffect(() => {
-    setLaunchMode(carriedLaunchMode)
-  }, [carriedLaunchMode])
 
   useEffect(() => {
     if (launchDraft) {
@@ -111,7 +97,6 @@ export function Launchpad() {
 
   const clearLaunchInfo = () => {
     setCleared(true)
-    setLaunchMode(undefined)
     form.setFields(
       (Object.keys(DEFAULT_LAUNCH_FORM_VALUES) as (keyof LaunchFormValues)[]).map((name) => ({
         name,
@@ -129,7 +114,6 @@ export function Launchpad() {
     launchDraft: {
       form: { ...defaultValues, ...form.getFieldsValue(true) },
       miniProgramName: (launchDraft?.miniProgramName ?? locationState?.miniProgramName)?.trim(),
-      launchMode,
     },
   })
 
@@ -186,19 +170,7 @@ export function Launchpad() {
     <div className={styles.page}>
       <header className={styles.heading}>
         <div className={styles.headingMain}>
-          <div className={styles.titleRow}>
-            <h2 className={styles.pageTitle}>{t('launchpad.title')}</h2>
-            <Select
-              className={styles.launchMode}
-              classNames={{ popup: { root: styles.launchModePopup } }}
-              value={launchMode}
-              placeholder={t('launchpad.launchModePlaceholder')}
-              allowClear
-              options={launchModeOptions}
-              onChange={(value) => setLaunchMode(value ?? undefined)}
-              aria-label={t('launchpad.launchModePlaceholder')}
-            />
-          </div>
+          <h2 className={styles.pageTitle}>{t('launchpad.title')}</h2>
           {templateHint ? <p className={styles.templateHint}>{templateHint}</p> : null}
         </div>
         <button type="button" className={styles.pickProgram} onClick={goPickMiniProgram}>

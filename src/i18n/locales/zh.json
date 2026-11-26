@@ -50,11 +50,32 @@
     "docs": "开发者文档",
     "building": "正在开发应用？",
     "contact": "联系我们",
-    "token": "创建代币",
-    "tokenBadge": "内盘发射",
     "pool": "建池发行",
     "poolBadge": "直接入池",
-    "count": "{{count}} 个小程序"
+    "count": "{{count}} 个小程序",
+    "items": {
+      "celadon-pool": {
+        "coverName": "青瓷",
+        "coverTagline": "瓷器入池",
+        "coverSlogan": "创建 / 建池 / 交易",
+        "title": "Celadon 瓷器建池",
+        "description": "瓷器藏品直接入池的发行模版，提高营销流动性占比，适合上线后立刻开始交易。"
+      },
+      "scroll-pool": {
+        "coverName": "手卷",
+        "coverTagline": "书画入池",
+        "coverSlogan": "创建 / 建池 / 交易",
+        "title": "Scroll 书画建池",
+        "description": "书画藏品直接入池的发行模版，分红与营销并重，适合手卷和立轴对外流通。"
+      },
+      "lot-pool": {
+        "coverName": "拍品",
+        "coverTagline": "拍卖入池",
+        "coverSlogan": "创建 / 建池 / 交易",
+        "title": "Lot 拍卖建池",
+        "description": "拍品直接入池的发行模版，提高销毁比例，适合单件高价值艺术品完成拍卖后发行。"
+      }
+    }
   },
   "bottomNav": {
     "label": "底部导航",
@@ -189,7 +210,6 @@
   },
   "launchpad": {
     "title": "发射代币",
-    "launchModePlaceholder": "请选择",
     "usingMiniProgram": "使用小程序：{{name}}",
     "pickMiniProgram": "挑选小程序",
     "marketCapNow": "当前市值",

@@ -1,23 +1,39 @@
 /** 发射表单字段（受 antd Form 管理） */
 export interface LaunchFormValues {
   symbol: string
-  taxRate: number
-  marketing: number
-  dividend: number
-  burn: number
-  marketingAddress: string
-  dividendMin: string
-  initialBuy: string
-  twitter: string
-  website: string
-  telegram: string
-  debox: string
+  meta: string
+  /** 总供应量，人类可读枚数 */
+  supply: string
+  /** 买家份额 */
+  icoTokens: string
+  /** 入池代币 */
+  poolTokens: string
+  /** 募资目标，BNB */
+  target: string
+  /** 募资天数，1–30 */
+  deadlineDays: number
+  /** 募资入池比例，1–9999 bps */
+  raiseToPoolBps: number
+  marketingBps: number
+  dividendBps: number
+  burnBps: number
+  /** 创建者种子资金，BNB */
+  creatorSeed: string
 }
 
-/** 小程序带入的规则：税率、分配、分红门槛、初始买入。符号、地址和社交链接由用户填写 */
+/** 小程序带入的募资规则。符号和元数据由用户填写 */
 export type LaunchRulePreset = Pick<
   LaunchFormValues,
-  'taxRate' | 'marketing' | 'dividend' | 'burn' | 'dividendMin' | 'initialBuy'
+  | 'supply'
+  | 'icoTokens'
+  | 'poolTokens'
+  | 'target'
+  | 'deadlineDays'
+  | 'raiseToPoolBps'
+  | 'marketingBps'
+  | 'dividendBps'
+  | 'burnBps'
+  | 'creatorSeed'
 >
 
 /** 去选艺术品前暂存的发射页状态，返回时原样恢复 */
@@ -37,15 +53,15 @@ export interface LaunchpadLocationState {
 
 export const DEFAULT_LAUNCH_FORM_VALUES: LaunchFormValues = {
   symbol: '',
-  taxRate: 3,
-  marketing: 40,
-  dividend: 40,
-  burn: 20,
-  marketingAddress: '',
-  dividendMin: '',
-  initialBuy: '',
-  twitter: '',
-  website: '',
-  telegram: '',
-  debox: '',
+  meta: '',
+  supply: '1000000000',
+  icoTokens: '500000000',
+  poolTokens: '400000000',
+  target: '1',
+  deadlineDays: 7,
+  raiseToPoolBps: 8000,
+  marketingBps: 200,
+  dividendBps: 200,
+  burnBps: 100,
+  creatorSeed: '0.1',
 }

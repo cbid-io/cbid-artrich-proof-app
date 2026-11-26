@@ -3,24 +3,22 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Form } from 'antd'
 import { RightOutlined } from '@ant-design/icons'
-import type { Rule } from 'antd/es/form'
 import { ROUTE_PATHS } from '@/router/routes'
-import { isValidAddress } from '@/utils/format'
 import { useWallet } from '@/wallet/useWallet'
 import {
   DEFAULT_LAUNCH_FORM_VALUES,
   type LaunchFormValues,
   type LaunchpadLocationState,
 } from '@/pages/Launchpad/types'
+import { TAX_BASE_BPS, WEIGHT_MAX, WEIGHT_MIN } from '@/pages/Launchpad/utils/launchParams'
 import { useArtworkDetail } from '@/pages/Launchpad/hooks/useArtworkDetail'
 import { useLaunchSymbol } from '@/pages/Launchpad/hooks/useLaunchSymbol'
-import { useMaxInitialBuy } from '@/pages/Launchpad/hooks/useMaxInitialBuy'
 import { useLaunchSubmit } from '@/pages/Launchpad/hooks/useLaunchSubmit'
 import { ArtworkPreview } from '@/pages/Launchpad/components/ArtworkPreview'
 import { LaunchConfigForm } from '@/pages/Launchpad/components/LaunchConfigForm'
 import styles from './index.module.css'
 
-/** 发射台：选择艺术品并配置、发射一枚绑定该艺术品的 RWA 代币 */
+/** 发射台：选择艺术品并创建一轮 Flap 募资 */
 export function Launchpad() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -52,14 +50,31 @@ export function Launchpad() {
   const { loading, artwork } = useArtworkDetail(routeNftContract, routeNftTokenId)
   useLaunchSymbol(form, routeNftContract, routeNftTokenId, !launchDraft && !cleared)
 
-  // 监听关键字段以驱动联动（税费分配总和、可买入上限、动态必填规则）
-  const taxRate = Form.useWatch('taxRate', form) ?? defaultValues.taxRate
-  const marketing = Form.useWatch('marketing', form) ?? defaultValues.marketing
-  const dividend = Form.useWatch('dividend', form) ?? defaultValues.dividend
-  const burn = Form.useWatch('burn', form) ?? defaultValues.burn
+  const marketingBps = Form.useWatch('marketingBps', form) ?? defaultValues.marketingBps
+  const dividendBps = Form.useWatch('dividendBps', form) ?? defaultValues.dividendBps
+  const burnBps = Form.useWatch('burnBps', form) ?? defaultValues.burnBps
+  const raiseToPoolBps = Form.useWatch('raiseToPoolBps', form) ?? defaultValues.raiseToPoolBps
+  const deadlineDays = Form.useWatch('deadlineDays', form) ?? defaultValues.deadlineDays
 
-  const allocTotal = marketing + dividend + burn
-  const allocValid = allocTotal === 100
+  const allocTotal = marketingBps + dividendBps + burnBps
+  const allocValid = allocTotal >= WEIGHT_MIN && allocTotal <= WEIGHT_MAX
+  const launchTexts = useMemo(() => {
+    const nominalBps = TAX_BASE_BPS + allocTotal
+    const raiseWhole = Math.floor(raiseToPoolBps / 100)
+    const raiseFrac = String(raiseToPoolBps % 100).padStart(2, '0')
+    const taxWhole = Math.floor(nominalBps / 100)
+    const taxFrac = String(nominalBps % 100).padStart(2, '0')
+    return {
+      allocSummaryText: t('launchpad.allocSummary', {
+        total: allocTotal,
+        min: WEIGHT_MIN,
+        max: WEIGHT_MAX,
+        tax: `${taxWhole}.${taxFrac}%`,
+      }),
+      raiseToPoolText: `${raiseWhole}.${raiseFrac}%`,
+      deadlineText: t('launchpad.deadlineValue', { days: deadlineDays }),
+    }
+  }, [allocTotal, deadlineDays, raiseToPoolBps, t])
 
   useEffect(() => {
     if (launchDraft) {
@@ -67,31 +82,17 @@ export function Launchpad() {
       return
     }
     if (!launchPreset) return
-    form.setFieldsValue({ ...launchPreset, marketingAddress: '' })
+    form.setFieldsValue(launchPreset)
   }, [form, launchDraft, launchPreset])
 
-  // 未使用小程序模版、也不是从选艺术品返回时，营销地址默认填入连接的钱包
-  useEffect(() => {
-    if (launchDraft || launchPreset || cleared) return
-    if (account && !form.getFieldValue('marketingAddress')) {
-      form.setFieldValue('marketingAddress', account)
-    }
-  }, [account, form, cleared, launchDraft, launchPreset])
-
-  const maxInitialBuy = useMaxInitialBuy({ allocValid, taxRate, marketing, burn, dividend })
   const { onFinish, launching } = useLaunchSubmit({
     form,
     artwork,
     routeNftContract,
     routeNftTokenId,
-    allocValid,
     account,
     isCorrectNetwork,
     switchNetwork,
-    taxRate,
-    marketing,
-    burn,
-    dividend,
     onSuccess: () => navigate(ROUTE_PATHS.LAUNCHPAD),
   })
 
@@ -126,44 +127,10 @@ export function Launchpad() {
   }
   const goPickMiniProgram = () => navigate(ROUTE_PATHS.MINI_PROGRAM)
 
-  // 动态必填规则：营销地址在营销分配 > 0 时必填；只要填了就校验格式
-  const marketingAddressRules: Rule[] = [
-    ...(marketing > 0
-      ? [{ required: true, message: t('launchpad.msg.addressRequired') }]
-      : []),
-    {
-      validator: (_, value: string) =>
-        !value || isValidAddress(value)
-          ? Promise.resolve()
-          : Promise.reject(new Error(t('launchpad.msg.addressInvalid'))),
-    },
-  ]
-
-  // 分红下限在分红分配 > 0 时必填
-  const dividendMinRules: Rule[] =
-    dividend > 0 ? [{ required: true, message: t('launchpad.msg.dividendMinRequired') }] : []
-
-  // 初始买入始终必填（> 0），且不超过可买入上限
-  const initialBuyRules: Rule[] = [
-    {
-      validator: (_, value: string) => {
-        if (!value || Number(value) <= 0) {
-          return Promise.reject(new Error(t('launchpad.msg.initialBuyRequired')))
-        }
-        if (maxInitialBuy != null && Number(value) > maxInitialBuy) {
-          return Promise.reject(
-            new Error(t('launchpad.msg.initialBuyExceedMax', { max: maxInitialBuy })),
-          )
-        }
-        return Promise.resolve()
-      },
-    },
-  ]
-
-  const allocValues: Record<'marketing' | 'dividend' | 'burn', number> = {
-    marketing,
-    dividend,
-    burn,
+  const allocValues = {
+    marketing: marketingBps,
+    dividend: dividendBps,
+    burn: burnBps,
   }
 
   return (
@@ -201,14 +168,12 @@ export function Launchpad() {
             defaultValues={defaultValues}
             symbolLocked={hasNft && !launchDraft && !cleared}
             account={account}
-            taxRate={taxRate}
             allocTotal={allocTotal}
             allocValid={allocValid}
+            allocSummaryText={launchTexts.allocSummaryText}
             allocValues={allocValues}
-            maxInitialBuy={maxInitialBuy}
-            marketingAddressRules={marketingAddressRules}
-            dividendMinRules={dividendMinRules}
-            initialBuyRules={initialBuyRules}
+            raiseToPoolText={launchTexts.raiseToPoolText}
+            deadlineText={launchTexts.deadlineText}
             launching={launching}
             onFinish={onFinish}
             onClear={clearLaunchInfo}

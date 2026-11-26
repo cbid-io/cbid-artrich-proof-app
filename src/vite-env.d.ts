@@ -12,6 +12,7 @@ interface ImportMetaEnv {
   readonly VITE_BSC_TESTNET_RPC_URL?: string
   readonly VITE_REOWN_PROJECT_ID?: string
   readonly VITE_RWA_LAUNCH_FACTORY_ADDRESS?: string
+  readonly VITE_FLAP_LAUNCH_FACTORY_ADDRESS?: string
   readonly VITE_RWA_TRADING_HUB_ADDRESS?: string
 }
 

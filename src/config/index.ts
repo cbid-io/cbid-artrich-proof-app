@@ -145,6 +145,10 @@ export const CONTRACT_ADDRESS = {
   ERC20: '0x0000000000000000000000000000000000000000',
   /** RwaLaunchFactory 工厂合约地址，按环境从 .env.[mode] 注入 */
   RWA_LAUNCH_FACTORY: import.meta.env.VITE_RWA_LAUNCH_FACTORY_ADDRESS ?? '',
+  /** Flap Portal。BNB Chain 与测试网地址相同 */
+  FLAP_PORTAL: '0x000042108465206185A077Edc3F3fd2b49060000',
+  /** FlapLaunchFactory，按环境从 .env.[mode] 注入 */
+  FLAP_LAUNCH_FACTORY: import.meta.env.VITE_FLAP_LAUNCH_FACTORY_ADDRESS ?? '',
   /** RwaTradingHub 交易中心（Bonding Curve 买卖）地址，按环境从 .env.[mode] 注入 */
   RWA_TRADING_HUB: import.meta.env.VITE_RWA_TRADING_HUB_ADDRESS ?? '',
 } as const

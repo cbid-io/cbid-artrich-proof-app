@@ -169,6 +169,18 @@ export function TradeHub() {
   const progressPct = toFiniteNumber(symbolDetail?.graduationProgress) ?? asset.progress
   const progressWidth = Math.max(0, Math.min(100, progressPct))
   const progressText = `${progressWidth.toFixed(2)}%`
+  const raisedNum = toFiniteNumber(symbolDetail?.realBnbRaised)
+  const targetNum = toFiniteNumber(symbolDetail?.graduationThreshold)
+  const remainingNum =
+    raisedNum != null && targetNum != null ? Math.max(0, targetNum - raisedNum) : null
+  const raiseBoard = {
+    statusText: t('trade.raise.status'),
+    raisedText: formatAmountBnb(symbolDetail?.realBnbRaised),
+    targetText: formatAmountBnb(symbolDetail?.graduationThreshold),
+    remainingText: remainingNum == null ? '-' : formatAmountBnb(remainingNum),
+    progressText,
+    progressWidth,
+  }
   const symbolText = asset.code.startsWith('$') ? asset.code : `$${asset.code}`
   const headSubText = symbolDetail?.name || asset.name || '-'
   const tokenAddress = asset.tokenAddress || ''
@@ -331,7 +343,7 @@ export function TradeHub() {
                 {showGraduationProgress ? (
                   <div className={styles.statusProgress}>
                     <div className={styles.statusProgressRow}>
-                      <span className={styles.statusProgressLabel}>{t('trade.toDex')}</span>
+                      <span className={styles.statusProgressLabel}>{t('trade.raise.progress')}</span>
                       <div className={styles.statusProgressBar}>
                         <div
                           className={styles.statusProgressFill}
@@ -359,12 +371,12 @@ export function TradeHub() {
           </div>
 
           <CurveSection
-            token={token}
             refreshKey={refreshKey}
             isLaunched={isLaunched}
             chainId={chainId ?? DEFAULT_CHAIN_ID}
             poolAddress={poolAddress}
             poolResolving={poolResolving}
+            raise={raiseBoard}
           />
 
           <ActivityHoldersPanel

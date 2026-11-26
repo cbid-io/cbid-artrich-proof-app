@@ -326,6 +326,14 @@
     "progressTarget": "目標：",
     "bondingCurve": "Bonding Curve",
     "pancakeCurve": "PancakeSwap 行情",
+    "raise": {
+      "title": "募資",
+      "progress": "募資進度",
+      "status": "募資中",
+      "raised": "已募集",
+      "target": "目標",
+      "remaining": "剩餘"
+    },
     "curve": {
       "initPrice": "初始價格",
       "nowPrice": "目前價格",

@@ -327,6 +327,14 @@
     "progressTarget": "Target: ",
     "bondingCurve": "Bonding Curve",
     "pancakeCurve": "PancakeSwap",
+    "raise": {
+      "title": "Raise",
+      "progress": "Raise Progress",
+      "status": "Raising",
+      "raised": "Raised",
+      "target": "Target",
+      "remaining": "Remaining"
+    },
     "curve": {
       "initPrice": "Initial Price",
       "nowPrice": "Current Price",

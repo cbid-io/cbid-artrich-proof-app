@@ -1,151 +1,76 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import type { SymbolKlineInterval } from '@/api/symbol'
-import { useSymbolKline } from '@/api/symbol/hooks/useSymbolKline'
-import { SymbolKlineChart } from '@/pages/Trade/components/SymbolKlineChart'
 import { OnchainPriceChart } from '@/pages/Trade/components/OnchainPriceChart'
-import { ROUTE_PATHS } from '@/router/routes'
-import {
-  fillKlineGapsCarryForward,
-  toChartCandles,
-  toOhlcMetaView,
-  type ChartCandle,
-} from '@/utils/symbolKline'
 import styles from '../../index.module.css'
 
-const INTERVALS: SymbolKlineInterval[] = ['1m', '5m', '15m', '1h', '4h']
-
-interface CurveSectionProps {
-  token?: string | null
-  /** 刷新序号：交易成功后 +1，立即重拉 K 线（否则等 8s 轮询） */
-  refreshKey?: number
-  /**
-   * 是否已毕业到外盘。
-   * 未毕业 → 强制内盘自建 K 线；已毕业 → 强制外盘 Pancake 行情图。
-   */
-  isLaunched?: boolean
-  /** 当前链 id（外盘行情图用） */
-  chainId: number
-  /** PancakeSwap 交易对地址（外盘行情图用） */
-  poolAddress?: string | null
-  /** 交易对地址解析中 */
-  poolResolving?: boolean
+/** 未建池时的募资展示。文案在数据层算好，视图只读字符串。 */
+export interface RaiseBoardView {
+  statusText: string
+  raisedText: string
+  targetText: string
+  remainingText: string
+  progressText: string
+  progressWidth: number
 }
 
-/** 行情卡片：未毕业只显示内盘曲线，毕业后只显示外盘曲线 */
+interface CurveSectionProps {
+  /** 刷新序号保留给外盘行情，交易成功后由父级递增 */
+  refreshKey?: number
+  /**
+   * 已建池则显示交易对行情。
+   * 未建池显示募资进度，不再画 Bonding Curve。
+   */
+  isLaunched?: boolean
+  chainId: number
+  poolAddress?: string | null
+  poolResolving?: boolean
+  raise: RaiseBoardView
+}
+
+/** 行情卡片：募资中显示募集进度，建池后显示外盘行情 */
 export function CurveSection({
-  token,
-  refreshKey = 0,
   isLaunched = false,
   chainId,
   poolAddress,
   poolResolving,
+  raise,
 }: CurveSectionProps) {
   const { t } = useTranslation()
-  const navigate = useNavigate()
-  const [interval, setInterval] = useState<SymbolKlineInterval>('5m')
-  const [hoverCandle, setHoverCandle] = useState<ChartCandle | null>(null)
-
-  // 由毕业状态唯一决定展示哪张图，不允许手动切到另一侧
-  const showOuter = isLaunched
-  const { data: kline, loading: klineLoading, reload } = useSymbolKline({
-    token,
-    interval,
-    enabled: !showOuter,
-  })
-
-  // 交易成功后立即刷新内盘 K 线（外盘为第三方 iframe，无需）
-  const mountedRef = useRef(false)
-  useEffect(() => {
-    if (showOuter) return
-    if (!mountedRef.current) {
-      mountedRef.current = true
-      return
-    }
-    reload({ silent: true }).catch(() => {})
-  }, [refreshKey, reload, showOuter])
-
-  useEffect(() => {
-    setHoverCandle(null)
-  }, [token, showOuter])
-
-  const lastCandle = useMemo(() => {
-    if (showOuter) return null
-    const filled = fillKlineGapsCarryForward(toChartCandles(kline), interval)
-    return filled.length > 0 ? filled[filled.length - 1] : null
-  }, [kline, interval, showOuter])
-
-  const ohlcMeta = useMemo(() => {
-    const candle = hoverCandle ?? lastCandle
-    return candle ? toOhlcMetaView(candle) : null
-  }, [hoverCandle, lastCandle])
 
   return (
     <div className={`${styles.card} ${styles.curveSection}`}>
       <div className={styles.cardTitle}>
-        <span>{showOuter ? t('trade.pancakeCurve') : t('trade.bondingCurve')}</span>
-        <button
-          type="button"
-          className={styles.tradingViewTag}
-          onClick={() => navigate(ROUTE_PATHS.TRADING_VIEW)}
-        >
-          {t('menu.tradingView')}
-        </button>
+        <span>{isLaunched ? t('trade.pancakeCurve') : t('trade.raise.title')}</span>
       </div>
-      {showOuter ? (
+      {isLaunched ? (
         <OnchainPriceChart
           chainId={chainId}
           poolAddress={poolAddress ?? null}
           loading={poolResolving}
         />
       ) : (
-        <>
-          {ohlcMeta ? (
-            <div className={styles.priceMeta}>
-              <span className={styles.ohlcItem}>
-                <span className={styles.ohlcLabel}>O</span>
-                <span className={styles[ohlcMeta.tone]}>{ohlcMeta.openText}</span>
-              </span>
-              <span className={styles.ohlcItem}>
-                <span className={styles.ohlcLabel}>H</span>
-                <span className={styles[ohlcMeta.tone]}>{ohlcMeta.highText}</span>
-              </span>
-              <span className={styles.ohlcItem}>
-                <span className={styles.ohlcLabel}>L</span>
-                <span className={styles[ohlcMeta.tone]}>{ohlcMeta.lowText}</span>
-              </span>
-              <span className={styles.ohlcItem}>
-                <span className={styles.ohlcLabel}>C</span>
-                <span className={styles[ohlcMeta.tone]}>{ohlcMeta.closeText}</span>
-              </span>
-              <span className={styles[ohlcMeta.tone]}>
-                {ohlcMeta.changeAbsText} ({ohlcMeta.changePctText})
-              </span>
+        <div className={styles.raiseBoard}>
+          <div className={styles.raiseStatus}>{raise.statusText}</div>
+          <div className={styles.raiseProgressRow}>
+            <div className={styles.raiseTrack}>
+              <div className={styles.raiseFill} style={{ width: `${raise.progressWidth}%` }} />
             </div>
-          ) : (
-            <div className={styles.priceMeta}>-</div>
-          )}
-          <div className={styles.klineToolbar}>
-            {INTERVALS.map((it) => (
-              <button
-                key={it}
-                type="button"
-                className={`${styles.klineTab} ${interval === it ? styles.klineTabActive : ''}`}
-                onClick={() => setInterval(it)}
-              >
-                {t(`trade.kline.interval.${it}`)}
-              </button>
-            ))}
+            <span className={styles.raiseProgressText}>{raise.progressText}</span>
           </div>
-          <SymbolKlineChart
-            candles={kline}
-            interval={interval}
-            loading={klineLoading}
-            emptyText={klineLoading ? t('trade.chart.loading') : t('trade.chart.empty')}
-            onHoverCandle={setHoverCandle}
-          />
-        </>
+          <div className={styles.raiseGrid}>
+            <div className={styles.raiseStat}>
+              <span className={styles.raiseStatLabel}>{t('trade.raise.raised')}</span>
+              <span className={styles.raiseStatValue}>{raise.raisedText}</span>
+            </div>
+            <div className={styles.raiseStat}>
+              <span className={styles.raiseStatLabel}>{t('trade.raise.target')}</span>
+              <span className={styles.raiseStatValue}>{raise.targetText}</span>
+            </div>
+            <div className={styles.raiseStat}>
+              <span className={styles.raiseStatLabel}>{t('trade.raise.remaining')}</span>
+              <span className={styles.raiseStatValue}>{raise.remainingText}</span>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   )

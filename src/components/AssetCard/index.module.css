@@ -1,0 +1,484 @@
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow-gold);
+}
+
+.coverWrap {
+  position: relative;
+  padding: 12px 12px 0;
+}
+
+.cover {
+  width: 100%;
+  aspect-ratio: 1 / 1 !important;
+}
+
+.media {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.horizontal .media {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #0a0a0a;
+}
+
+.rank {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+}
+
+.onChainBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 4px;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.coverBadges {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.maMarkBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(217, 178, 95, 0.45);
+  border-radius: 50%;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  flex-shrink: 0;
+}
+
+.maMarkImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.body {
+  padding: 12px 14px 16px;
+}
+
+.nameRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.code {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-family: var(--mono);
+  color: var(--text-dim);
+}
+
+.catalogNo {
+  display: none;
+}
+
+.divider {
+  display: none;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: -6px 0 14px;
+}
+
+.specRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.specLabel {
+  font-size: 12px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.specValue {
+  font-size: 12px;
+  color: var(--text);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metaLabel {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+.launchBtn {
+  width: 100%;
+  height: 38px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--gold-grad);
+  color: #14100a;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.launchBtn:hover {
+  filter: brightness(1.08);
+}
+
+/* —— 横向：展厅图录感 —— */
+.horizontal {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #101111;
+  border-color: var(--line);
+}
+
+.card.horizontal:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--lime-border);
+}
+
+.horizontal .coverWrap {
+  flex: 0 0 84px;
+  width: 84px;
+  max-width: 84px;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.horizontal .cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+  transition: none;
+}
+
+.horizontal:hover .cover {
+  transform: none;
+  box-shadow: none;
+}
+
+.horizontal .rank {
+  top: 4px;
+  left: 4px;
+}
+
+.horizontal .body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 4px 0 4px 4px;
+}
+
+.horizontal .catalogRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+  padding-right: 36px;
+}
+
+.horizontal .catalogNo {
+  display: block;
+  margin-bottom: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.horizontal .name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  margin: 0 0 6px;
+  padding-right: 36px;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  color: var(--text-h);
+}
+
+.horizontal .divider {
+  display: none;
+}
+
+.horizontal .metaRow {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.horizontal .specs {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+}
+
+.horizontal .specRow {
+  width: auto;
+  gap: 4px;
+}
+
+.horizontal .specLabel {
+  font-size: 12px;
+}
+
+.horizontal .specValue {
+  font-size: 13px;
+  color: var(--text-h);
+}
+
+.horizontal .metaLabel {
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-dim);
+}
+
+.horizontal .value {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-align: right;
+  color: #f9fafb;
+}
+
+.horizontal .sizeRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.horizontal .specLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.horizontal .sizeRow .specRow {
+  width: auto;
+  margin: 0;
+}
+
+.cornerMark {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #0c0d0d;
+  pointer-events: none;
+}
+
+.cornerMark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.horizontal .launchBtn {
+  position: static;
+  width: auto;
+  align-self: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  height: 22px;
+  padding: 0 8px;
+  margin-top: 0;
+  border: 1px solid var(--lime);
+  border-radius: 6px;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.horizontal .launchBtn:hover {
+  filter: brightness(1.06);
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--lime-ink);
+}
+
+@media (max-width: 768px) {
+  .coverWrap {
+    padding: 6px 6px 0;
+  }
+
+  .rank {
+    top: 12px;
+    left: 12px;
+  }
+
+  .coverBadges {
+    top: 12px;
+    right: 12px;
+    flex-direction: row-reverse;
+  }
+
+  .body {
+    padding: 8px 8px 10px;
+  }
+
+  .nameRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .name {
+    width: 100%;
+  }
+
+  .code {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .horizontal {
+    flex-direction: row;
+  }
+
+  .horizontal .coverWrap {
+    flex: 0 0 72px;
+    width: 72px;
+    max-width: 72px;
+    padding: 0;
+  }
+
+  .horizontal .body {
+    padding: 4px 0 4px 2px;
+  }
+
+  .horizontal .name {
+    font-size: 15px;
+  }
+
+  .horizontal .metaRow {
+    margin-bottom: 14px;
+  }
+
+  .horizontal .launchBtn {
+    align-self: flex-end;
+  }
+}

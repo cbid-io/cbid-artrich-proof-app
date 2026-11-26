@@ -1,0 +1,1054 @@
+.page {
+  --trade-side-width: 420px;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+}
+
+/* PC：左右两栏 */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--trade-side-width);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+}
+.mainCol,
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  width: 100%;
+}
+.sideCol {
+  position: sticky;
+  top: 16px;
+  width: var(--trade-side-width);
+  max-width: 100%;
+  justify-self: end;
+}
+
+/* 空态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 100px 20px;
+  color: var(--text-dim);
+}
+.emptyIcon {
+  font-size: 40px;
+  color: var(--border-strong);
+}
+.emptyBtn {
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  background: var(--gold-bg);
+  color: var(--gold-soft);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+
+/* 卡片通用 */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 16px;
+}
+.tradingViewTag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim);
+  cursor: pointer;
+  line-height: 1.4;
+}
+.tradingViewTag:hover {
+  color: var(--text-h);
+  border-color: var(--text-dim);
+}
+.infoIcon {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+/* 头部（位于左栏内） */
+.header {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  gap: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.headCoverWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 220px;
+  min-width: 0;
+}
+.headCover {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1 !important;
+}
+.headCoverLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 220px;
+  font-size: 12px;
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  text-align: center;
+}
+.headCoverLabelText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.headCoverLabelGo {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.headCoverLabelGo:hover {
+  color: var(--gold-soft, var(--gold));
+}
+.headCoverLabelDesktop {
+  display: inline-flex;
+}
+.headCoverLabelMobile {
+  display: none;
+}
+.headMain {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  width: 100%;
+}
+.headMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.headTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.headName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-h);
+  min-width: 0;
+  word-break: break-word;
+}
+.headSub {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.headAddrs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.headAddrRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.headAddrLabel {
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+.headAddrValue {
+  min-width: 0;
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.headAddrLink {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.headAddrLink:hover {
+  text-decoration: underline;
+}
+.headAddrCopy {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.headAddrCopy:hover:not(:disabled) {
+  color: var(--gold-soft, var(--gold));
+  border-color: color-mix(in srgb, var(--gold-soft, var(--gold)) 40%, var(--border));
+}
+.headAddrCopy:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.headSocials {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+.headSocialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 6px;
+  color: var(--text-dim);
+  font-size: 12px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.headSocialLink:hover {
+  color: var(--gold-soft, var(--gold));
+  border-color: color-mix(in srgb, var(--gold-soft, var(--gold)) 40%, var(--border));
+}
+.graduated {
+  font-size: 14px;
+  font-weight: 600;
+  color: #52c41a;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.statusProgress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+.statusProgressRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.statusProgressLabel {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.statusProgressText {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-soft, var(--gold));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.statusProgressBar {
+  flex: 0 0 auto;
+  width: min(180px, 55%);
+  min-width: 96px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  border: 1px solid var(--gold-border, rgba(212, 175, 55, 0.35));
+  overflow: hidden;
+}
+.statusProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gold-grad);
+}
+.statusProgressTarget {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.headTradeInfo {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+}
+.headTradeInfoTitle {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+/* Bonding curve */
+.priceMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  margin: 4px 0 8px;
+}
+.ohlcItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+}
+.ohlcLabel {
+  color: var(--text-dim);
+}
+/* 与 SymbolKlineChart 柱体颜色一致 */
+.up {
+  color: #52c41a;
+}
+.down {
+  color: #ff4d4f;
+}
+.klineToolbar {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.klineTab {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.klineTabActive {
+  color: var(--text-h);
+  border-color: color-mix(in srgb, var(--gold-border, var(--gold)) 70%, transparent);
+  background: color-mix(in srgb, var(--bg-inset) 80%, var(--gold) 20%);
+}
+/* 外盘未解锁（未毕业）时的置灰态 */
+.klineTab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 信息 */
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 28px;
+}
+.infoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.3;
+  min-height: 0;
+  padding: 2px 0;
+}
+.infoLabel {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.infoValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* 持币地址 */
+.holderHead,
+.holderRow {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.7fr;
+  gap: 12px;
+  align-items: center;
+}
+.holderHead {
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.holderList {
+  display: flex;
+  flex-direction: column;
+}
+.holderRow {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.holderRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.holderAddress {
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--mono);
+  color: var(--text-h);
+}
+.holderBalance {
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--mono);
+  color: var(--text);
+  text-align: right;
+}
+.holderPct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-soft);
+  text-align: right;
+}
+.holderHead span:nth-child(2),
+.holderHead span:nth-child(3) {
+  text-align: right;
+}
+
+/* 交易动态 / 持币 Tab */
+.holdersSection {
+  padding-top: 12px;
+}
+.panelTabs {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+.panelTab {
+  position: relative;
+  padding: 0 16px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.panelTab:first-child {
+  padding-left: 0;
+}
+.panelTabActive {
+  color: var(--text-h);
+}
+.panelTabActive::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold-soft);
+  border-radius: 1px;
+}
+.panelTab:first-child.panelTabActive::after {
+  left: 0;
+}
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  max-height: 480px;
+}
+.panelScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 440px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.panelHint {
+  padding: 24px 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.activityHead,
+.activityRow {
+  display: grid;
+  grid-template-columns: 0.7fr 1.1fr 1fr 1fr 1fr 0.8fr;
+  gap: 8px;
+  align-items: center;
+}
+.activityHead {
+  flex-shrink: 0;
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.activityHead span:nth-child(n + 3),
+.activityNum,
+.activityTime {
+  text-align: right;
+}
+.activityRow {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.activityRow:last-child {
+  border-bottom: none;
+}
+.activityBuy {
+  font-weight: 700;
+  color: var(--up);
+}
+.activitySell {
+  font-weight: 700;
+  color: var(--down);
+}
+.activityTrader {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--text-h);
+}
+.activityNum {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--text);
+}
+.activityTime {
+  color: var(--text-dim);
+}
+
+/* 买卖面板 */
+.tradePanel {
+  min-width: 0;
+  width: 100%;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.tab {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tabBuy {
+  background: var(--up-bg);
+  border-color: rgba(52, 199, 123, 0.4);
+  color: var(--up);
+}
+.tabSell {
+  background: var(--down-bg);
+  border-color: rgba(229, 72, 77, 0.4);
+  color: var(--down);
+}
+.amountRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+.amountLabel {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.amountField {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.amountInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-h);
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--mono);
+  min-width: 0;
+}
+.maxBtn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.maxBtn:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+.maxBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.amountUnit {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+}
+.slippageRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.slipPresets {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.slipChip {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.slipChip:hover {
+  color: var(--text-h);
+}
+.slipChipActive {
+  border-color: rgba(217, 178, 95, 0.5);
+  background: rgba(217, 178, 95, 0.12);
+  color: var(--gold);
+}
+.slipInput {
+  width: 74px;
+}
+.estBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.estRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.estValue {
+  font-weight: 700;
+  color: var(--text-h);
+  font-family: var(--mono);
+}
+.estValueSm {
+  font-weight: 600;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.buyBtn,
+.sellBtn {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+.buyBtn {
+  background: linear-gradient(135deg, #2fa968, #1f7d4c);
+}
+.sellBtn {
+  background: linear-gradient(135deg, #e5484d, #b5202a);
+}
+.buyBtn:hover,
+.sellBtn:hover {
+  filter: brightness(1.08);
+}
+.buyBtn:disabled,
+.sellBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.buyBtn:disabled:hover,
+.sellBtn:disabled:hover {
+  filter: none;
+}
+.btnLoading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btnSpinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: btnSpin 0.6s linear infinite;
+}
+@keyframes btnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 相似代币 */
+.similarList {
+  display: flex;
+  flex-direction: column;
+}
+.similarRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.similarRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.similarRow:hover .similarName {
+  color: var(--gold-soft);
+}
+.similarCover {
+  width: 40px !important;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 8px !important;
+}
+.similarMain {
+  flex: 1;
+  min-width: 0;
+}
+.similarName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+.similarCreatorRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  min-width: 0;
+}
+.similarCreatorAvatar {
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--bg-inset) 70%, var(--text-dim) 30%) !important;
+  color: var(--text-dim) !important;
+  font-size: 10px !important;
+  border: 1px solid color-mix(in srgb, var(--border-strong, var(--border)) 70%, transparent);
+}
+.similarCreator {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.similarRight {
+  text-align: right;
+  flex-shrink: 0;
+}
+.similarMc {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text-h);
+}
+.similarTime {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+@media (max-width: 1280px) and (min-width: 1101px) {
+  .page {
+    --trade-side-width: 380px;
+  }
+  .header {
+    grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px;
+  }
+  .headCoverWrap {
+    max-width: 180px;
+  }
+  .headCover {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 1100px) {
+  /* 打平左右栏，按 order 重排：头图信息 → 兑换 → K线 → 持币 → 相似 */
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+  .mainCol,
+  .sideCol {
+    display: contents;
+  }
+  .sideCol {
+    position: static;
+    width: 100%;
+  }
+  .header,
+  .tradePanel,
+  .curveSection,
+  .holdersSection,
+  .similarSection {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .header {
+    order: 1;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 16px;
+    padding: 16px;
+  }
+  .headCoverWrap {
+    width: min(100%, 280px);
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .headCover {
+    width: 100%;
+    max-width: 280px;
+    margin: 0;
+  }
+  .headMain {
+    width: 100%;
+  }
+  .headTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .headCoverLabelDesktop {
+    display: none;
+  }
+  .headCoverLabelMobile {
+    display: inline-flex;
+    justify-content: flex-start;
+    max-width: 100%;
+    text-align: left;
+  }
+  .statusProgress {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .statusProgressRow {
+    flex-wrap: nowrap;
+  }
+  .statusProgressBar {
+    width: min(150px, 48%);
+    flex: 0 0 auto;
+  }
+  .tradePanel {
+    order: 2;
+    padding: 16px;
+  }
+  .curveSection {
+    order: 3;
+    padding: 16px;
+  }
+  .holdersSection {
+    order: 4;
+    padding: 16px;
+  }
+  .panelBody {
+    min-height: 200px;
+    max-height: 420px;
+  }
+  .panelScroll {
+    max-height: 380px;
+  }
+  .activityHead,
+  .activityRow {
+    grid-template-columns: 0.55fr 1fr 1fr 0.7fr;
+    gap: 6px;
+  }
+  .activityHead span:nth-child(3),
+  .activityHead span:nth-child(5),
+  .activityRow > span:nth-child(3),
+  .activityRow > span:nth-child(5) {
+    display: none;
+  }
+  .similarSection {
+    order: 5;
+    padding: 16px;
+  }
+  /* 移动端：代币信息数值在上、标题在下；整体水平居中，每项内容垂直居中对齐 */
+  .headTradeInfo {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .infoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    justify-items: center;
+    text-align: center;
+    width: 100%;
+  }
+  .infoRow {
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+  }
+  .infoValue {
+    font-size: 14px;
+  }
+  .infoLabel {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    gap: 12px;
+  }
+  .card,
+  .header,
+  .tradePanel {
+    padding: 14px;
+  }
+  .headCoverWrap {
+    width: min(100%, 220px);
+    max-width: 220px;
+  }
+  .headCover {
+    width: 100%;
+    max-width: 220px;
+  }
+  .statusProgress {
+    gap: 6px;
+  }
+  .statusProgressBar {
+    width: min(144px, 50%);
+    min-width: 80px;
+  }
+}

@@ -1,0 +1,5 @@
+/* 复制成功态：仅改颜色，布局/边框仍由调用方传入的 className 提供 */
+.copied {
+  color: var(--up) !important;
+  border-color: color-mix(in srgb, var(--up) 40%, var(--border)) !important;
+}

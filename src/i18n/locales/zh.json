@@ -1,0 +1,497 @@
+{
+  "common": {
+    "appName": "RWA  Launchpad",
+    "connectWallet": "连接钱包",
+    "connecting": "连接中...",
+    "disconnect": "断开连接",
+    "wrongNetwork": "网络错误",
+    "switchNetwork": "切换网络",
+    "loading": "加载中...",
+    "confirm": "确认",
+    "cancel": "取消",
+    "viewMore": "查看更多",
+    "all": "全部",
+    "copied": "已复制",
+    "copyFailed": "复制失败"
+  },
+  "wallet": {
+    "modalTitle": "连接钱包",
+    "selectWallet": "请选择要连接的钱包",
+    "metamask": "MetaMask",
+    "walletConnect": "WalletConnect",
+    "noWallet": "未检测到钱包，请先安装 MetaMask",
+    "install": "去安装",
+    "account": "账户",
+    "network": "网络",
+    "currentNetwork": "当前网络",
+    "switchTo": "切换到",
+    "copyAddress": "复制地址",
+    "copied": "已复制",
+    "viewOnExplorer": "在区块浏览器查看",
+    "connected": "连接成功",
+    "connectFailed": "连接失败"
+  },
+  "menu": {
+    "home": "首页",
+    "trade": "交易",
+    "library": "艺术品",
+    "launchpad": "发射台",
+    "portfolio": "我的资产",
+    "portfolioShort": "我的",
+    "transactions": "交易记录",
+    "leaderboard": "排行榜",
+    "tradingView": "TradingView",
+    "badgeHot": "HOT"
+  },
+  "bottomNav": {
+    "label": "底部导航",
+    "more": "更多菜单"
+  },
+  "sidebar": {
+    "chaiPrice": "CHAI 价格"
+  },
+  "topbar": {
+    "searchPlaceholder": "搜索代币、艺术品、作者",
+    "back": "返回",
+    "searchModal": {
+      "tokens": "代币",
+      "arts": "艺术品",
+      "hint": "输入名称或地址开始搜索",
+      "noResult": "未找到相关结果",
+      "close": "关闭"
+    }
+  },
+  "home": {
+    "eyebrow": "东方艺术 · 上链新生",
+    "titleMain": "RWA  发射台",
+    "subtitle": "真实资产上链 · 价值发现 · 全球流通",
+    "exploreLibrary": "探索艺术品",
+    "featured": "精选资产",
+    "featuredCoins": "精选代币",
+    "appreciation": {
+      "title": "臻品鉴赏",
+      "passport": "护照",
+      "items": {
+        "chaiyao": {
+          "title": "五代柴窑青蓝釉镂雕龙舟福童枕",
+          "subtitle": "后周时期",
+          "metaPrice": "拍卖参考",
+          "metaPriceValue": "港币 4.1 亿",
+          "maTitle": "MA码 全球唯一数字护照"
+        },
+        "lirenxing": {
+          "title": "傅抱石《丽人行》长卷",
+          "subtitle": "1944 年 · 纸本设色手卷 · 傅抱石（1904–1965）",
+          "metaPrice": "拍卖成交",
+          "metaPriceValue": "5亿港元",
+          "maTitle": "MA 码"
+        }
+      }
+    },
+    "stats": {
+      "totalAssets": "总资产数量",
+      "genesis": "Genesis Collection",
+      "launched": "已发射项目",
+      "staked": "CHAI 已质押",
+      "ecoFund": "生态基金"
+    }
+  },
+  "asset": {
+    "valuation": "估值金额",
+    "launchNow": "立即发射",
+    "change24h": "24H"
+  },
+  "category": {
+    "porcelain": "瓷器",
+    "painting": "书画",
+    "jade": "玉器",
+    "bronze": "青铜",
+    "lacquer": "漆器",
+    "woodwork": "木作"
+  },
+  "library": {
+    "searchPlaceholder": "搜索藏品名称 / 编号",
+    "empty": "暂无匹配的藏品",
+    "noMore": "已加载全部"
+  },
+  "art": {
+    "backToLibrary": "返回艺术品",
+    "notFound": "未找到该艺术品",
+    "about": "作品介绍",
+    "brief": "作品简介",
+    "detail": "作品详情",
+    "certificate": {
+      "title": "鉴定证书",
+      "valid": "有效",
+      "no": "证书编号",
+      "issuer": "鉴定机构",
+      "date": "签发日期",
+      "grade": "鉴定评级",
+      "conclusion": "鉴定结论"
+    },
+    "specifications": "规格参数",
+    "aiReport": "AI 鉴定报告",
+    "aiScore": "AI 评分",
+    "provenance": "溯源记录",
+    "chainCert": "链上存证",
+    "related": "相关藏品",
+    "condition": "品相",
+    "storage": "托管位置",
+    "artist": "作者 / 窑口",
+    "collection": "所属系列",
+    "onChain": "已上链",
+    "network": "网络",
+    "nftTime": "上链时间",
+    "mappingStatus": "映射状态",
+    "mapped": "已完成 RWA 映射",
+    "unmapped": "未映射",
+    "listedAt": "上架时间",
+    "historicalValue": "历史价值",
+    "artisticValue": "艺术价值",
+    "barcode": "条码",
+    "copyContract": "复制合约地址",
+    "copied": "合约地址已复制",
+    "copyFailed": "复制失败",
+    "view": {
+      "front": "正面",
+      "detail": "细节",
+      "mark": "款识"
+    },
+    "conditionLevel": {
+      "excellent": "完好",
+      "veryGood": "良好",
+      "good": "较好"
+    },
+    "storageLocation": {
+      "vaultA": "恒温保险库 A 区",
+      "vaultB": "恒温保险库 B 区",
+      "climateRoom": "恒温恒湿陈列室"
+    },
+    "artistName": {
+      "unknownSong": "宋代官窑",
+      "jingdezhen": "景德镇御窑",
+      "qiBaishi": "齐白石",
+      "unknown": "待考"
+    }
+  },
+  "launchpad": {
+    "title": "发射代币",
+    "marketCapNow": "当前市值",
+    "buy": "买入",
+    "sell": "卖出",
+    "selectArtwork": "请选择艺术品",
+    "selectPlaceholder": "选择要发射的艺术品",
+    "artworkInfoTitle": "艺术品信息",
+    "configTitle": "代币配置",
+    "tokenSymbol": "代币 Symbol",
+    "tokenSymbolTip": "艺术品 RWA 代币 与艺术品名称一样，不可修改",
+    "tokenSymbolPlaceholder": "如 CHAI",
+    "taxRate": "交易税率",
+    "allocTitle": "税费分配",
+    "alloc": {
+      "marketing": "营销",
+      "dividend": "分红",
+      "burn": "销毁",
+      "marketingTip": "税费中拨给营销地址的比例，可用于营销、捐赠等。",
+      "dividendTip": "税费中分配给持币用户分红的比例；需达到分红下限方可领取。",
+      "burnTip": "税费中用于销毁代币的比例，销毁后总量减少。"
+    },
+    "allocTotal": "合计",
+    "marketingAddress": "营销地址",
+    "marketingAddressHint": "（营销、捐赠等接收的钱包地址）",
+    "marketingAddressPlaceholder": "0x...",
+    "dividendMin": "分红下限",
+    "dividendMinHint": "（持有代币数量需达到要求，方可获得分红）",
+    "dividendMinPlaceholder": "如 1000",
+    "initialBuy": "初始买入 (BNB)",
+    "initialBuyPlaceholder": "如 0.1",
+    "initialBuyMax": "最多可买入 {{max}} BNB",
+    "launchNow": "立即发射",
+    "social": {
+      "optional": "选填",
+      "twitter": "推特",
+      "twitterPlaceholder": "https://x.com/...",
+      "website": "网站",
+      "websitePlaceholder": "https://...",
+      "telegram": "电报",
+      "telegramPlaceholder": "https://t.me/...",
+      "debox": "Debox",
+      "deboxPlaceholder": "https://debox.pro/..."
+    },
+    "info": {
+      "era": "朝代",
+      "size": "尺寸",
+      "material": "材质",
+      "source": "来源"
+    },
+    "msg": {
+      "selectArtwork": "请先选择艺术品",
+      "nftRequired": "该藏品尚未完成 NFT 上链，无法发射",
+      "symbolRequired": "请填写代币 Symbol",
+      "allocInvalid": "营销 / 分红 / 销毁 三项比例合计需为 100%",
+      "addressRequired": "请填写营销地址",
+      "addressInvalid": "营销地址格式不正确（需为有效的 EOA 地址）",
+      "dividendMinRequired": "请输入分红下限",
+      "initialBuyRequired": "请输入初始买入金额",
+      "initialBuyExceedMax": "初始买入不能超过 {{max}} BNB",
+      "connectFirst": "请先连接钱包",
+      "wrongNetwork": "请切换到 BSC 测试网",
+      "success": "发币成功，请到「我发的币」里面查看",
+      "txFailed": "发射失败，请重试"
+    }
+  },
+  "trade": {
+    "back": "返回",
+    "notFound": "未找到该代币",
+    "goLibrary": "前往艺术品",
+    "running": "Bonding Curve 进行中",
+    "marketCapNow": "当前市值",
+    "toDex": "毕业进度",
+    "progressTarget": "目标：",
+    "bondingCurve": "Bonding Curve",
+    "pancakeCurve": "PancakeSwap 行情",
+    "curve": {
+      "initPrice": "初始价格",
+      "nowPrice": "当前价格",
+      "dexTarget": "DEX 目标价"
+    },
+    "chart": {
+      "loading": "行情加载中…",
+      "empty": "暂无成交 K 线",
+      "noPool": "暂无交易对行情",
+      "unsupportedNetwork": "当前网络暂不支持行情图"
+    },
+    "kline": {
+      "interval": {
+        "1m": "1分",
+        "5m": "5分",
+        "15m": "15分",
+        "1h": "1时",
+        "4h": "4时"
+      }
+    },
+    "tradeInfoTitle": "代币信息",
+    "activityTab": "交易动态",
+    "holdersTab": "持币地址",
+    "activity": {
+      "side": "方向",
+      "trader": "地址",
+      "amount": "数量",
+      "bnb": "BNB",
+      "price": "价格 (BNB)",
+      "time": "时间",
+      "empty": "暂无成交",
+      "loading": "加载中…",
+      "noMore": "没有更多了"
+    },
+    "holderListTitle": "持币地址列表",
+    "holder": {
+      "address": "地址",
+      "balance": "持仓数量",
+      "pct": "占比",
+      "empty": "暂无持币地址",
+      "loading": "加载中…"
+    },
+    "info": {
+      "supply": "总供应量",
+      "sold": "流通数量",
+      "marketCap": "当前市值",
+      "totalDividends": "总分红数",
+      "holders": "持有地址数",
+      "volume24h": "24H 交易额"
+    },
+    "assetInfoTitle": "资产信息",
+    "taxTitle": "税费分配",
+    "tax": {
+      "buyback": "回购 CHAI",
+      "holders": "持有激励",
+      "ecoFund": "生态基金",
+      "liquidity": "质押激励"
+    },
+    "aiReportTitle": "AI 鉴定报告",
+    "aiScore": "AI 评分",
+    "aiGrade": "AI 评级",
+    "buy": "买入",
+    "sell": "卖出",
+    "amount": "数量",
+    "estCost": "预计金额",
+    "slippage": "滑点",
+    "estReceive": "预计获得",
+    "max": "最大",
+    "minReceive": "最少获得（滑点 {{slippage}}%）",
+    "taxRate": "交易税率",
+    "msg": {
+      "amountRequired": "请输入有效的数量",
+      "connectFirst": "请先连接钱包",
+      "wrongNetwork": "请切换到 BSC 测试网",
+      "approving": "正在授权代币…",
+      "submitting": "提交中…",
+      "cooldown": "{{time}} 后可买入",
+      "buySuccess": "买入成功：{{amount}} BNB · {{name}}",
+      "sellSuccess": "卖出成功：{{amount}} · {{name}}",
+      "txFailed": "交易失败，请重试"
+    },
+    "sub": "RWA 代币行情与交易",
+    "empty": "暂无代币",
+    "noMore": "已加载全部",
+    "coin": "币种",
+    "price": "价格 (BNB)",
+    "volume24h": "24H 成交额",
+    "trend": "走势",
+    "mc": "MC",
+    "live": "LIVE",
+    "liquidity": "流动性",
+    "holders": "持有人",
+    "creator": "创建者",
+    "contract": "合约地址",
+    "viewOnExplorer": "在区块浏览器查看",
+    "valuationAmount": "估值金额",
+    "backToList": "返回交易列表",
+    "viewAsset": "查看关联藏品",
+    "mockHint": "当前为演示数据，买卖操作仅作界面预览",
+    "mockTrade": "{{side}} 功能演示中，敬请期待",
+    "toolbar": {
+      "quickBuy": "Quick buy",
+      "quickBuyAmount": "快捷买入金额",
+      "grid": "Grid",
+      "table": "Table",
+      "filter": "筛选",
+      "settings": "设置",
+      "filterLive": "仅显示 LIVE 代币",
+      "filterAll": "显示全部代币",
+      "settingsHint": "列表设置演示中，敬请期待",
+      "emptyFiltered": "暂无符合条件的代币",
+      "filterTab": {
+        "hot": "热门代币",
+        "curveNew": "内盘打新",
+        "launchedQuality": "外盘优质"
+      }
+    },
+    "detail": {
+      "share": "分享",
+      "ago": "前",
+      "showMore": "展开更多",
+      "showLess": "收起",
+      "viewTerminal": "在终端查看 →",
+      "change24h": "24hr",
+      "ath": "ATH",
+      "candles": "K 线",
+      "tradeDisplay": "交易展示",
+      "showBubbles": "显示气泡",
+      "priceMcap": "价格/市值",
+      "about": "关于 ${{symbol}}",
+      "price": "价格",
+      "holdersTab": "持有人",
+      "tradesTab": "成交",
+      "holdersSub": "按代币余额排名的钱包列表",
+      "allHolders": "全部持有人",
+      "bubbleMap": "气泡图",
+      "holderCol": "持有人",
+      "supplyCol": "持仓占比",
+      "entryCol": "入场市值",
+      "pnlCol": "盈亏",
+      "followers": "粉丝",
+      "tradesEmpty": "成交记录演示中，敬请期待",
+      "balance": "余额",
+      "amountPlaceholder": "输入金额",
+      "addBnb": "添加 BNB",
+      "sellToken": "卖出代币",
+      "community": "社区",
+      "visitCommunity": "访问社区 →",
+      "recentCallouts": "近期喊单",
+      "calledAt": "喊单于",
+      "similarCoins": "相似代币",
+      "creatorRewards": "创作者奖励",
+      "coinTimeline": "代币时间线",
+      "copied": "合约地址已复制",
+      "copyFailed": "复制失败"
+    }
+  },
+  "era": {
+    "songToYuan": "宋末元初",
+    "ming": "明代",
+    "modern": "近现代",
+    "qing": "清代",
+    "han": "汉代"
+  },
+  "material": {
+    "porcelain": "瓷器",
+    "ricePaper": "纸本水墨",
+    "jadeite": "翡翠",
+    "giltBronze": "铜鎏金",
+    "hetianJade": "和田玉",
+    "lacquer": "雕漆",
+    "rosewood": "紫檀"
+  },
+  "source": {
+    "zhongxin": "中信国际拍卖行",
+    "auction": "国际拍卖会",
+    "collector": "私人藏家"
+  },
+  "portfolio": {
+    "pleaseConnect": "请先连接钱包查看资产",
+    "totalValue": "资产总价值",
+    "chaiBalance": "CHAI 余额",
+    "walletAddress": "钱包地址",
+    "myHoldings": "我的持仓",
+    "myLaunchedCoins": "我发的币",
+    "asset": "资产",
+    "shares": "持有份额",
+    "marketValue": "市值",
+    "trade": "交易",
+    "claimDividend": "提取分红",
+    "claiming": "领取中…",
+    "noDividend": "暂无可领取分红",
+    "claimConfirmTitle": "确认领取分红",
+    "claimConfirmContent": "可领取 {{amount}} BNB，确认领取？",
+    "view": "查看",
+    "emptyHoldings": "暂无持仓",
+    "emptyLaunched": "暂无发币"
+  },
+  "tx": {
+    "time": "时间",
+    "asset": "资产",
+    "type": "类型",
+    "amount": "数量",
+    "price": "价格",
+    "total": "金额",
+    "hash": "交易哈希",
+    "success": {
+      "title": "交易成功"
+    },
+    "error": {
+      "title": "交易失败"
+    },
+    "viewDetail": "查看详情"
+  },
+  "txError": {
+    "rejected": "您已取消签名",
+    "insufficientFunds": "余额不足以支付手续费"
+  },
+  "leaderboard": {
+    "sub": "按市值热度排序",
+    "asset": "代币",
+    "price": "价格 (BNB)",
+    "progress": "进度",
+    "marketCap": "市值 (BNB)",
+    "volume24h": "24H 交易额 (BNB)",
+    "holders": "持有人",
+    "liq": "LIQ (BNB)",
+    "change5m": "5M",
+    "change1h": "1H",
+    "change4h": "4H",
+    "change24h": "24H",
+    "tax": "税收",
+    "graduated": "已毕业"
+  },
+  "tradingView": {
+    "sub": "市场分析工具",
+    "introBefore": "我们利用 TradingView 技术以图表形式呈现交易资讯，探索 TradingView ",
+    "screener": "股票筛选器",
+    "introAfter": "及更多先进的市场分析工具。"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "back": "返回首页"
+  }
+}

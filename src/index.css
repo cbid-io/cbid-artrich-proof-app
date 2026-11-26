@@ -1,0 +1,125 @@
+/**
+ * RWA  Launchpad — 东方艺术 · 上链新生
+ * 暗色 + 鎏金主题（固定深色，呼应东方古典艺术品调性）
+ */
+:root {
+  /* 背景层次 */
+  --bg: #0b0a0c;
+  --bg-elev: #141216;
+  --bg-card: #17151a;
+  --bg-card-hover: #1d1a20;
+  --bg-inset: #100e12;
+
+  /* 文本 */
+  --text: #a8a29b;
+  --text-h: #f4efe6;
+  --text-dim: #6f6a63;
+
+  /* 描边 */
+  --border: #2a262c;
+  --border-strong: #3a3540;
+
+  /* 终端强调色：首页与顶栏侧栏使用，其余页面仍走鎏金 */
+  --lime: #d0ff00;
+  --lime-ink: #070808;
+  --lime-dim: rgba(208, 255, 0, 0.65);
+  --lime-border: rgba(208, 255, 0, 0.55);
+  --lime-bg: rgba(208, 255, 0, 0.1);
+  --line: #303236;
+
+  /* 鎏金主色 */
+  --gold: #d9b25f;
+  --gold-soft: #e8cd8a;
+  --gold-deep: #b58a37;
+  --gold-grad: linear-gradient(135deg, #e8cd8a 0%, #d9b25f 45%, #b58a37 100%);
+  --gold-bg: rgba(217, 178, 95, 0.1);
+  --gold-border: rgba(217, 178, 95, 0.32);
+
+  /* 语义色 */
+  --up: #34c77b;
+  --up-bg: rgba(52, 199, 123, 0.12);
+  --down: #e5484d;
+  --down-bg: rgba(229, 72, 77, 0.12);
+
+  /* 评级色 */
+  --rank-sss: linear-gradient(135deg, #f5d67b, #c8933a);
+  --rank-ss: linear-gradient(135deg, #f0a955, #c96a1e);
+  --rank-s: linear-gradient(135deg, #d99155, #a55a2a);
+  --rank-a: linear-gradient(135deg, #6b6f7a, #43454d);
+  --rank-b: linear-gradient(135deg, #4c4a52, #313037);
+
+  --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  --shadow-gold: 0 0 0 1px var(--gold-border), 0 10px 40px -12px rgba(217, 178, 95, 0.25);
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  --sans: 'Poppins', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --heading: 'Poppins', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  font: 15px/1.5 var(--sans);
+  letter-spacing: 0.15px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  color: var(--text-h);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 鎏金文字 */
+.gold-text {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 隐藏滚动条，保留滚动能力 */
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

@@ -1,0 +1,497 @@
+{
+  "common": {
+    "appName": "RWA  Launchpad",
+    "connectWallet": "Connect Wallet",
+    "connecting": "Connecting...",
+    "disconnect": "Disconnect",
+    "wrongNetwork": "Wrong Network",
+    "switchNetwork": "Switch Network",
+    "loading": "Loading...",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "viewMore": "View More",
+    "all": "All",
+    "copied": "Copied",
+    "copyFailed": "Copy failed"
+  },
+  "wallet": {
+    "modalTitle": "Connect Wallet",
+    "selectWallet": "Select a wallet to connect",
+    "metamask": "MetaMask",
+    "walletConnect": "WalletConnect",
+    "noWallet": "No wallet detected, please install MetaMask",
+    "install": "Install",
+    "account": "Account",
+    "network": "Network",
+    "currentNetwork": "Current Network",
+    "switchTo": "Switch to",
+    "copyAddress": "Copy Address",
+    "copied": "Copied",
+    "viewOnExplorer": "View on Explorer",
+    "connected": "Connected",
+    "connectFailed": "Connect failed"
+  },
+  "menu": {
+    "home": "Home",
+    "trade": "Trade",
+    "library": "Artworks",
+    "launchpad": "Launchpad",
+    "portfolio": "My Assets",
+    "portfolioShort": "Me",
+    "transactions": "Transactions",
+    "leaderboard": "Leaderboard",
+    "tradingView": "TradingView",
+    "badgeHot": "HOT"
+  },
+  "bottomNav": {
+    "label": "Bottom navigation",
+    "more": "More menu"
+  },
+  "sidebar": {
+    "chaiPrice": "CHAI Price"
+  },
+  "topbar": {
+    "searchPlaceholder": "Search tokens, artworks, creators",
+    "back": "Back",
+    "searchModal": {
+      "tokens": "Tokens",
+      "arts": "Artworks",
+      "hint": "Enter a name or address to search",
+      "noResult": "No results found",
+      "close": "Close"
+    }
+  },
+  "home": {
+    "eyebrow": "Oriental Art · Reborn On-Chain",
+    "titleMain": "RWA  Launchpad",
+    "subtitle": "Real Assets On-Chain · Price Discovery · Global Liquidity",
+    "exploreLibrary": "Explore Artworks",
+    "featured": "Featured Assets",
+    "featuredCoins": "Featured Tokens",
+    "appreciation": {
+      "title": "Masterpiece Appreciation",
+      "passport": "Passport",
+      "items": {
+        "chaiyao": {
+          "title": "Five Dynasties Chai Kiln Blue-Glazed Openwork Dragon Boat Fortune Child Pillow",
+          "subtitle": "Later Zhou period",
+          "metaPrice": "Auction reference",
+          "metaPriceValue": "HK$ 410 million",
+          "maTitle": "MA Code: globally unique digital passport"
+        },
+        "lirenxing": {
+          "title": "Fu Baoshi · Li Ren Xing Handscroll",
+          "subtitle": "1944 · ink and color on paper · Fu Baoshi (1904–1965)",
+          "metaPrice": "Auction result",
+          "metaPriceValue": "HK$ 500 million",
+          "maTitle": "MA Code"
+        }
+      }
+    },
+    "stats": {
+      "totalAssets": "Total Assets",
+      "genesis": "Genesis Collection",
+      "launched": "Launched Projects",
+      "staked": "CHAI Staked",
+      "ecoFund": "Ecosystem Fund"
+    }
+  },
+  "asset": {
+    "valuation": "Valuation",
+    "launchNow": "Launch Now",
+    "change24h": "24H"
+  },
+  "category": {
+    "porcelain": "Porcelain",
+    "painting": "Painting",
+    "jade": "Jade",
+    "bronze": "Bronze",
+    "lacquer": "Lacquer",
+    "woodwork": "Woodwork"
+  },
+  "library": {
+    "searchPlaceholder": "Search by name / code",
+    "empty": "No matching collectibles",
+    "noMore": "All items loaded"
+  },
+  "art": {
+    "backToLibrary": "Back to Artworks",
+    "notFound": "Artwork not found",
+    "about": "About",
+    "brief": "Overview",
+    "detail": "Details",
+    "certificate": {
+      "title": "Certificate of Authenticity",
+      "valid": "Valid",
+      "no": "Certificate No.",
+      "issuer": "Issued by",
+      "date": "Issue date",
+      "grade": "Grade",
+      "conclusion": "Conclusion"
+    },
+    "specifications": "Specifications",
+    "aiReport": "AI Authentication",
+    "aiScore": "AI Score",
+    "provenance": "Provenance",
+    "chainCert": "On-chain Certificate",
+    "related": "Related Works",
+    "condition": "Condition",
+    "storage": "Custody",
+    "artist": "Artist / Kiln",
+    "collection": "Collection",
+    "onChain": "On-chain",
+    "network": "Network",
+    "nftTime": "Minted At",
+    "mappingStatus": "Mapping",
+    "mapped": "RWA mapping complete",
+    "unmapped": "Not mapped",
+    "listedAt": "Listed at",
+    "historicalValue": "Historical value",
+    "artisticValue": "Artistic value",
+    "barcode": "Barcode",
+    "copyContract": "Copy contract",
+    "copied": "Contract copied",
+    "copyFailed": "Copy failed",
+    "view": {
+      "front": "Front",
+      "detail": "Detail",
+      "mark": "Mark"
+    },
+    "conditionLevel": {
+      "excellent": "Excellent",
+      "veryGood": "Very good",
+      "good": "Good"
+    },
+    "storageLocation": {
+      "vaultA": "Climate vault A",
+      "vaultB": "Climate vault B",
+      "climateRoom": "Climate-controlled gallery"
+    },
+    "artistName": {
+      "unknownSong": "Song dynasty kiln",
+      "jingdezhen": "Jingdezhen imperial kiln",
+      "qiBaishi": "Qi Baishi",
+      "unknown": "Unknown"
+    }
+  },
+  "launchpad": {
+    "title": "Launch Token",
+    "marketCapNow": "Current Market Cap",
+    "buy": "Buy",
+    "sell": "Sell",
+    "selectArtwork": "Please select an artwork",
+    "selectPlaceholder": "Select an artwork to launch",
+    "artworkInfoTitle": "Artwork Info",
+    "configTitle": "Token Config",
+    "tokenSymbol": "Token Symbol",
+    "tokenSymbolTip": "The artwork RWA token matches the artwork name and cannot be changed",
+    "tokenSymbolPlaceholder": "e.g. CHAI",
+    "taxRate": "Trade Tax Rate",
+    "allocTitle": "Tax Allocation",
+    "alloc": {
+      "marketing": "Marketing",
+      "dividend": "Dividend",
+      "burn": "Burn",
+      "marketingTip": "Share of tax sent to the marketing wallet for marketing, donations, etc.",
+      "dividendTip": "Share of tax distributed as holder dividends; must meet the dividend threshold to claim.",
+      "burnTip": "Share of tax used to burn tokens, reducing total supply."
+    },
+    "allocTotal": "Total",
+    "marketingAddress": "Marketing Address",
+    "marketingAddressHint": "(wallet for marketing, donations, etc.)",
+    "marketingAddressPlaceholder": "0x...",
+    "dividendMin": "Dividend Threshold",
+    "dividendMinHint": "(must hold enough tokens to receive dividends)",
+    "dividendMinPlaceholder": "e.g. 1000",
+    "initialBuy": "Initial Buy (BNB)",
+    "initialBuyPlaceholder": "e.g. 0.1",
+    "initialBuyMax": "Max {{max}} BNB",
+    "launchNow": "Launch Now",
+    "social": {
+      "optional": "Optional",
+      "twitter": "Twitter",
+      "twitterPlaceholder": "https://x.com/...",
+      "website": "Website",
+      "websitePlaceholder": "https://...",
+      "telegram": "Telegram",
+      "telegramPlaceholder": "https://t.me/...",
+      "debox": "Debox",
+      "deboxPlaceholder": "https://debox.pro/..."
+    },
+    "info": {
+      "era": "Era",
+      "size": "Size",
+      "material": "Material",
+      "source": "Source"
+    },
+    "msg": {
+      "selectArtwork": "Please select an artwork first",
+      "nftRequired": "This artwork is not on-chain yet and cannot be launched",
+      "symbolRequired": "Please enter the token symbol",
+      "allocInvalid": "Marketing / Dividend / Burn must add up to 100%",
+      "addressRequired": "Please enter the marketing address",
+      "addressInvalid": "Invalid marketing address (must be a valid EOA address)",
+      "dividendMinRequired": "Please enter the dividend minimum",
+      "initialBuyRequired": "Please enter the initial buy amount",
+      "initialBuyExceedMax": "Initial buy cannot exceed {{max}} BNB",
+      "connectFirst": "Please connect your wallet first",
+      "wrongNetwork": "Please switch to BSC Testnet",
+      "success": "Token launched successfully. Check it under \"My Launched Coins\".",
+      "txFailed": "Launch failed, please try again"
+    }
+  },
+  "trade": {
+    "back": "Back",
+    "notFound": "Token not found",
+    "goLibrary": "Go to Artworks",
+    "running": "Bonding Curve Active",
+    "marketCapNow": "Current Market Cap",
+    "toDex": "Graduation Progress",
+    "progressTarget": "Target: ",
+    "bondingCurve": "Bonding Curve",
+    "pancakeCurve": "PancakeSwap",
+    "curve": {
+      "initPrice": "Initial Price",
+      "nowPrice": "Current Price",
+      "dexTarget": "DEX Target"
+    },
+    "chart": {
+      "loading": "Loading chart…",
+      "empty": "No trade candles yet",
+      "noPool": "No pool chart available",
+      "unsupportedNetwork": "Chart not supported on this network"
+    },
+    "kline": {
+      "interval": {
+        "1m": "1m",
+        "5m": "5m",
+        "15m": "15m",
+        "1h": "1h",
+        "4h": "4h"
+      }
+    },
+    "tradeInfoTitle": "Token Info",
+    "activityTab": "Activity",
+    "holdersTab": "Holders",
+    "activity": {
+      "side": "Side",
+      "trader": "Address",
+      "amount": "Amount",
+      "bnb": "BNB",
+      "price": "Price (BNB)",
+      "time": "Time",
+      "empty": "No trades yet",
+      "loading": "Loading…",
+      "noMore": "No more"
+    },
+    "holderListTitle": "Holder Addresses",
+    "holder": {
+      "address": "Address",
+      "balance": "Balance",
+      "pct": "Share",
+      "empty": "No holders yet",
+      "loading": "Loading…"
+    },
+    "info": {
+      "supply": "Total Supply",
+      "sold": "Circulating Supply",
+      "marketCap": "Market Cap",
+      "totalDividends": "Total Dividends",
+      "holders": "Holders",
+      "volume24h": "24H Volume"
+    },
+    "assetInfoTitle": "Asset Info",
+    "taxTitle": "Tax Allocation",
+    "tax": {
+      "buyback": "CHAI Buyback",
+      "holders": "Holder Rewards",
+      "ecoFund": "Ecosystem Fund",
+      "liquidity": "Staking Rewards"
+    },
+    "aiReportTitle": "AI Appraisal Report",
+    "aiScore": "AI Score",
+    "aiGrade": "AI Grade",
+    "buy": "Buy",
+    "sell": "Sell",
+    "amount": "Amount",
+    "estCost": "Est. Cost",
+    "slippage": "Slippage",
+    "estReceive": "Est. Receive",
+    "max": "Max",
+    "minReceive": "Min. Receive ({{slippage}}% slippage)",
+    "taxRate": "Trade Tax",
+    "msg": {
+      "amountRequired": "Please enter a valid amount",
+      "connectFirst": "Please connect your wallet first",
+      "wrongNetwork": "Please switch to BSC Testnet",
+      "approving": "Approving token…",
+      "submitting": "Submitting…",
+      "cooldown": "Tradable in {{time}}",
+      "buySuccess": "Bought: {{amount}} BNB · {{name}}",
+      "sellSuccess": "Sold: {{amount}} · {{name}}",
+      "txFailed": "Transaction failed, please try again"
+    },
+    "sub": "RWA token markets & trading",
+    "empty": "No tokens found",
+    "noMore": "All loaded",
+    "coin": "Token",
+    "price": "Price (BNB)",
+    "volume24h": "24H Volume",
+    "trend": "Trend",
+    "mc": "MC",
+    "live": "LIVE",
+    "liquidity": "Liquidity",
+    "holders": "Holders",
+    "creator": "Creator",
+    "contract": "Contract",
+    "viewOnExplorer": "View on explorer",
+    "valuationAmount": "Valuation",
+    "backToList": "Back to markets",
+    "viewAsset": "View linked asset",
+    "mockHint": "Demo data only — buy/sell actions are UI previews",
+    "mockTrade": "{{side}} is a demo preview — coming soon",
+    "toolbar": {
+      "quickBuy": "Quick buy",
+      "quickBuyAmount": "Quick buy amount",
+      "grid": "Grid",
+      "table": "Table",
+      "filter": "Filter",
+      "settings": "Settings",
+      "filterLive": "Showing LIVE tokens only",
+      "filterAll": "Showing all tokens",
+      "settingsHint": "List settings demo — coming soon",
+      "emptyFiltered": "No tokens match the filter",
+      "filterTab": {
+        "hot": "Hot",
+        "curveNew": "New on curve",
+        "launchedQuality": "Graduated"
+      }
+    },
+    "detail": {
+      "share": "Share",
+      "ago": "ago",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "viewTerminal": "View on Terminal →",
+      "change24h": "24hr",
+      "ath": "ATH",
+      "candles": "Candles",
+      "tradeDisplay": "Trade Display",
+      "showBubbles": "Show All Bubbles",
+      "priceMcap": "Price/MCap",
+      "about": "About ${{symbol}}",
+      "price": "Price",
+      "holdersTab": "Holders",
+      "tradesTab": "Trades",
+      "holdersSub": "Wallets ranked by token balance for this coin",
+      "allHolders": "All holders",
+      "bubbleMap": "Bubble map",
+      "holderCol": "Holder",
+      "supplyCol": "% of supply",
+      "entryCol": "Entry mcap",
+      "pnlCol": "PnL",
+      "followers": "followers",
+      "tradesEmpty": "Trade history demo — coming soon",
+      "balance": "Balance",
+      "amountPlaceholder": "Enter amount",
+      "addBnb": "Add BNB",
+      "sellToken": "Sell token",
+      "community": "community",
+      "visitCommunity": "Visit community →",
+      "recentCallouts": "Recent callouts",
+      "calledAt": "called at",
+      "similarCoins": "Similar coins",
+      "creatorRewards": "Creator rewards",
+      "coinTimeline": "Coin timeline",
+      "copied": "Contract copied",
+      "copyFailed": "Copy failed"
+    }
+  },
+  "era": {
+    "songToYuan": "Late Song / Early Yuan",
+    "ming": "Ming Dynasty",
+    "modern": "Modern",
+    "qing": "Qing Dynasty",
+    "han": "Han Dynasty"
+  },
+  "material": {
+    "porcelain": "Porcelain",
+    "ricePaper": "Ink on Rice Paper",
+    "jadeite": "Jadeite",
+    "giltBronze": "Gilt Bronze",
+    "hetianJade": "Hetian Jade",
+    "lacquer": "Carved Lacquer",
+    "rosewood": "Rosewood"
+  },
+  "source": {
+    "zhongxin": "CITIC Intl. Auction",
+    "auction": "International Auction",
+    "collector": "Private Collector"
+  },
+  "portfolio": {
+    "pleaseConnect": "Please connect your wallet to view assets",
+    "totalValue": "Total Value",
+    "chaiBalance": "CHAI Balance",
+    "walletAddress": "Wallet Address",
+    "myHoldings": "My Holdings",
+    "myLaunchedCoins": "My Launched Coins",
+    "asset": "Asset",
+    "shares": "Shares",
+    "marketValue": "Market Value",
+    "trade": "Trade",
+    "claimDividend": "Claim Dividend",
+    "claiming": "Claiming…",
+    "noDividend": "No dividend to claim",
+    "claimConfirmTitle": "Confirm claim",
+    "claimConfirmContent": "Claimable {{amount}} BNB. Claim now?",
+    "view": "View",
+    "emptyHoldings": "No holdings yet",
+    "emptyLaunched": "No launched coins yet"
+  },
+  "tx": {
+    "time": "Time",
+    "asset": "Asset",
+    "type": "Type",
+    "amount": "Amount",
+    "price": "Price",
+    "total": "Total",
+    "hash": "Tx Hash",
+    "success": {
+      "title": "Transaction Successful"
+    },
+    "error": {
+      "title": "Transaction Failed"
+    },
+    "viewDetail": "View Details"
+  },
+  "txError": {
+    "rejected": "Transaction rejected",
+    "insufficientFunds": "Insufficient balance for gas"
+  },
+  "leaderboard": {
+    "sub": "Ranked by market cap",
+    "asset": "Token",
+    "price": "Price (BNB)",
+    "progress": "Progress",
+    "marketCap": "Market Cap (BNB)",
+    "volume24h": "24H Vol (BNB)",
+    "holders": "Holders",
+    "liq": "LIQ (BNB)",
+    "change5m": "5M",
+    "change1h": "1H",
+    "change4h": "4H",
+    "change24h": "24H",
+    "tax": "Tax",
+    "graduated": "Graduated"
+  },
+  "tradingView": {
+    "sub": "Market analysis tools",
+    "introBefore": "We use TradingView technology to present trading information in charts. Explore the TradingView ",
+    "screener": "stock screener",
+    "introAfter": " and more advanced market analysis tools."
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "back": "Back to Home"
+  }
+}

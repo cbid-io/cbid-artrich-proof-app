@@ -1,0 +1,96 @@
+.root {
+  min-width: 0;
+}
+
+.root :global(.ant-select-selector) {
+  display: flex;
+  align-items: center;
+}
+
+.root :global(.ant-select-content),
+.root :global(.ant-select-content-has-value) {
+  display: flex;
+  align-items: center;
+}
+
+.root :global(.ant-select-arrow),
+.root :global(.ant-select-suffix) {
+  position: static;
+  top: auto;
+  inset-inline-end: auto;
+  margin: 0;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.root :global(.anticon-global) {
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .root {
+    width: 36px !important;
+    height: 36px;
+  }
+
+  .root :global(.ant-select-selector) {
+    padding-inline: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .root :global(.ant-select-content),
+  .root :global(.ant-select-content-has-value) {
+    display: none !important;
+  }
+
+  .root :global(.ant-select-arrow),
+  .root :global(.ant-select-suffix) {
+    position: absolute;
+    inset: 0 !important;
+    inset-inline-end: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .root {
+    width: 36px !important;
+    height: 36px;
+  }
+
+  .root :global(.ant-select-selector) {
+    padding-inline: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .root :global(.ant-select-content),
+  .root :global(.ant-select-content-has-value) {
+    display: none !important;
+  }
+
+  .root :global(.ant-select-arrow),
+  .root :global(.ant-select-suffix) {
+    inset: 0 !important;
+    inset-inline-end: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

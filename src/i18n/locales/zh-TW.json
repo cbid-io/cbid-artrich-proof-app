@@ -1,0 +1,497 @@
+{
+  "common": {
+    "appName": "RWA  Launchpad",
+    "connectWallet": "連接錢包",
+    "connecting": "連接中...",
+    "disconnect": "斷開連接",
+    "wrongNetwork": "網路錯誤",
+    "switchNetwork": "切換網路",
+    "loading": "載入中...",
+    "confirm": "確認",
+    "cancel": "取消",
+    "viewMore": "查看更多",
+    "all": "全部",
+    "copied": "已複製",
+    "copyFailed": "複製失敗"
+  },
+  "wallet": {
+    "modalTitle": "連接錢包",
+    "selectWallet": "請選擇要連接的錢包",
+    "metamask": "MetaMask",
+    "walletConnect": "WalletConnect",
+    "noWallet": "未偵測到錢包，請先安裝 MetaMask",
+    "install": "前往安裝",
+    "account": "帳戶",
+    "network": "網路",
+    "currentNetwork": "目前網路",
+    "switchTo": "切換到",
+    "copyAddress": "複製地址",
+    "copied": "已複製",
+    "viewOnExplorer": "在區塊瀏覽器查看",
+    "connected": "連接成功",
+    "connectFailed": "連接失敗"
+  },
+  "menu": {
+    "home": "首頁",
+    "trade": "交易",
+    "library": "藝術品",
+    "launchpad": "發射台",
+    "portfolio": "我的資產",
+    "portfolioShort": "我的",
+    "transactions": "交易記錄",
+    "leaderboard": "排行榜",
+    "tradingView": "TradingView",
+    "badgeHot": "HOT"
+  },
+  "bottomNav": {
+    "label": "底部導航",
+    "more": "更多選單"
+  },
+  "sidebar": {
+    "chaiPrice": "CHAI 價格"
+  },
+  "topbar": {
+    "searchPlaceholder": "搜尋代幣、藝術品、作者",
+    "back": "返回",
+    "searchModal": {
+      "tokens": "代幣",
+      "arts": "藝術品",
+      "hint": "輸入名稱或地址開始搜尋",
+      "noResult": "未找到相關結果",
+      "close": "關閉"
+    }
+  },
+  "home": {
+    "eyebrow": "東方藝術 · 上鏈新生",
+    "titleMain": "RWA  發射台",
+    "subtitle": "真實資產上鏈 · 價值發現 · 全球流通",
+    "exploreLibrary": "探索藝術品",
+    "featured": "精選資產",
+    "featuredCoins": "精選代幣",
+    "appreciation": {
+      "title": "臻品鑒賞",
+      "passport": "護照",
+      "items": {
+        "chaiyao": {
+          "title": "五代柴窯青藍釉鏤雕龍舟福童枕",
+          "subtitle": "後周時期",
+          "metaPrice": "拍賣參考",
+          "metaPriceValue": "港幣 4.1 億",
+          "maTitle": "MA碼 全球唯一數字護照"
+        },
+        "lirenxing": {
+          "title": "傅抱石《麗人行》長卷",
+          "subtitle": "1944 年 · 紙本設色手卷 · 傅抱石（1904–1965）",
+          "metaPrice": "拍賣成交",
+          "metaPriceValue": "5億港元",
+          "maTitle": "MA 碼"
+        }
+      }
+    },
+    "stats": {
+      "totalAssets": "總資產數量",
+      "genesis": "Genesis Collection",
+      "launched": "已發射項目",
+      "staked": "CHAI 已質押",
+      "ecoFund": "生態基金"
+    }
+  },
+  "asset": {
+    "valuation": "估值金額",
+    "launchNow": "立即發射",
+    "change24h": "24H"
+  },
+  "category": {
+    "porcelain": "瓷器",
+    "painting": "書畫",
+    "jade": "玉器",
+    "bronze": "青銅",
+    "lacquer": "漆器",
+    "woodwork": "木作"
+  },
+  "library": {
+    "searchPlaceholder": "搜尋藏品名稱 / 編號",
+    "empty": "暫無符合的藏品",
+    "noMore": "已載入全部"
+  },
+  "art": {
+    "backToLibrary": "返回藝術品",
+    "notFound": "未找到該藝術品",
+    "about": "作品介紹",
+    "brief": "作品簡介",
+    "detail": "作品詳情",
+    "certificate": {
+      "title": "鑑定證書",
+      "valid": "有效",
+      "no": "證書編號",
+      "issuer": "鑑定機構",
+      "date": "簽發日期",
+      "grade": "鑑定評級",
+      "conclusion": "鑑定結論"
+    },
+    "specifications": "規格參數",
+    "aiReport": "AI 鑑定報告",
+    "aiScore": "AI 評分",
+    "provenance": "溯源記錄",
+    "chainCert": "鏈上存證",
+    "related": "相關藏品",
+    "condition": "品相",
+    "storage": "託管位置",
+    "artist": "作者 / 窯口",
+    "collection": "所屬系列",
+    "onChain": "已上鏈",
+    "network": "網路",
+    "nftTime": "上鏈時間",
+    "mappingStatus": "映射狀態",
+    "mapped": "已完成 RWA 映射",
+    "unmapped": "未映射",
+    "listedAt": "上架時間",
+    "historicalValue": "歷史價值",
+    "artisticValue": "藝術價值",
+    "barcode": "條碼",
+    "copyContract": "複製合約地址",
+    "copied": "合約地址已複製",
+    "copyFailed": "複製失敗",
+    "view": {
+      "front": "正面",
+      "detail": "細節",
+      "mark": "款識"
+    },
+    "conditionLevel": {
+      "excellent": "完好",
+      "veryGood": "良好",
+      "good": "較好"
+    },
+    "storageLocation": {
+      "vaultA": "恆溫保險庫 A 區",
+      "vaultB": "恆溫保險庫 B 區",
+      "climateRoom": "恆溫恆濕陳列室"
+    },
+    "artistName": {
+      "unknownSong": "宋代官窯",
+      "jingdezhen": "景德鎮御窯",
+      "qiBaishi": "齊白石",
+      "unknown": "待考"
+    }
+  },
+  "launchpad": {
+    "title": "發射代幣",
+    "marketCapNow": "目前市值",
+    "buy": "買入",
+    "sell": "賣出",
+    "selectArtwork": "請選擇藝術品",
+    "selectPlaceholder": "選擇要發射的藝術品",
+    "artworkInfoTitle": "藝術品資訊",
+    "configTitle": "代幣配置",
+    "tokenSymbol": "代幣 Symbol",
+    "tokenSymbolTip": "藝術品 RWA 代幣 與藝術品名稱一樣，不可修改",
+    "tokenSymbolPlaceholder": "如 CHAI",
+    "taxRate": "交易稅率",
+    "allocTitle": "稅費分配",
+    "alloc": {
+      "marketing": "行銷",
+      "dividend": "分紅",
+      "burn": "銷毀",
+      "marketingTip": "稅費中撥給行銷地址的比例，可用於行銷、捐贈等。",
+      "dividendTip": "稅費中分配給持幣用戶分紅的比例；需達到分紅下限方可領取。",
+      "burnTip": "稅費中用於銷毀代幣的比例，銷毀後總量減少。"
+    },
+    "allocTotal": "合計",
+    "marketingAddress": "行銷地址",
+    "marketingAddressHint": "（行銷、捐贈等接收的錢包地址）",
+    "marketingAddressPlaceholder": "0x...",
+    "dividendMin": "分紅下限",
+    "dividendMinHint": "（持有代幣數量需達到要求，方可獲得分紅）",
+    "dividendMinPlaceholder": "如 1000",
+    "initialBuy": "初始買入 (BNB)",
+    "initialBuyPlaceholder": "如 0.1",
+    "initialBuyMax": "最多可買入 {{max}} BNB",
+    "launchNow": "立即發射",
+    "social": {
+      "optional": "選填",
+      "twitter": "推特",
+      "twitterPlaceholder": "https://x.com/...",
+      "website": "網站",
+      "websitePlaceholder": "https://...",
+      "telegram": "電報",
+      "telegramPlaceholder": "https://t.me/...",
+      "debox": "Debox",
+      "deboxPlaceholder": "https://debox.pro/..."
+    },
+    "info": {
+      "era": "朝代",
+      "size": "尺寸",
+      "material": "材質",
+      "source": "來源"
+    },
+    "msg": {
+      "selectArtwork": "請先選擇藝術品",
+      "nftRequired": "該藏品尚未完成 NFT 上鏈，無法發射",
+      "symbolRequired": "請填寫代幣 Symbol",
+      "allocInvalid": "行銷 / 分紅 / 銷毀 三項比例合計需為 100%",
+      "addressRequired": "請填寫行銷地址",
+      "addressInvalid": "行銷地址格式不正確（需為有效的 EOA 地址）",
+      "dividendMinRequired": "請輸入分紅下限",
+      "initialBuyRequired": "請輸入初始買入金額",
+      "initialBuyExceedMax": "初始買入不能超過 {{max}} BNB",
+      "connectFirst": "請先連接錢包",
+      "wrongNetwork": "請切換到 BSC 測試網",
+      "success": "發幣成功，請到「我發的幣」裡面查看",
+      "txFailed": "發射失敗，請重試"
+    }
+  },
+  "trade": {
+    "back": "返回",
+    "notFound": "未找到該代幣",
+    "goLibrary": "前往藝術品",
+    "running": "Bonding Curve 進行中",
+    "marketCapNow": "目前市值",
+    "toDex": "畢業進度",
+    "progressTarget": "目標：",
+    "bondingCurve": "Bonding Curve",
+    "pancakeCurve": "PancakeSwap 行情",
+    "curve": {
+      "initPrice": "初始價格",
+      "nowPrice": "目前價格",
+      "dexTarget": "DEX 目標價"
+    },
+    "chart": {
+      "loading": "行情載入中…",
+      "empty": "暫無成交 K 線",
+      "noPool": "暫無交易對行情",
+      "unsupportedNetwork": "當前網路暫不支援行情圖"
+    },
+    "kline": {
+      "interval": {
+        "1m": "1分",
+        "5m": "5分",
+        "15m": "15分",
+        "1h": "1時",
+        "4h": "4時"
+      }
+    },
+    "tradeInfoTitle": "代幣資訊",
+    "activityTab": "交易動態",
+    "holdersTab": "持幣地址",
+    "activity": {
+      "side": "方向",
+      "trader": "地址",
+      "amount": "數量",
+      "bnb": "BNB",
+      "price": "價格 (BNB)",
+      "time": "時間",
+      "empty": "暫無成交",
+      "loading": "載入中…",
+      "noMore": "沒有更多了"
+    },
+    "holderListTitle": "持幣地址列表",
+    "holder": {
+      "address": "地址",
+      "balance": "持倉數量",
+      "pct": "佔比",
+      "empty": "暫無持幣地址",
+      "loading": "載入中…"
+    },
+    "info": {
+      "supply": "總供應量",
+      "sold": "流通數量",
+      "marketCap": "目前市值",
+      "totalDividends": "總分紅數",
+      "holders": "持有地址數",
+      "volume24h": "24H 交易額"
+    },
+    "assetInfoTitle": "資產資訊",
+    "taxTitle": "稅費分配",
+    "tax": {
+      "buyback": "回購 CHAI",
+      "holders": "持有激勵",
+      "ecoFund": "生態基金",
+      "liquidity": "質押激勵"
+    },
+    "aiReportTitle": "AI 鑑定報告",
+    "aiScore": "AI 評分",
+    "aiGrade": "AI 評級",
+    "buy": "買入",
+    "sell": "賣出",
+    "amount": "數量",
+    "estCost": "預計金額",
+    "slippage": "滑點",
+    "estReceive": "預計獲得",
+    "max": "最大",
+    "minReceive": "最少獲得（滑點 {{slippage}}%）",
+    "taxRate": "交易稅率",
+    "msg": {
+      "amountRequired": "請輸入有效的數量",
+      "connectFirst": "請先連接錢包",
+      "wrongNetwork": "請切換到 BSC 測試網",
+      "approving": "正在授權代幣…",
+      "submitting": "提交中…",
+      "cooldown": "{{time}} 後可買入",
+      "buySuccess": "買入成功：{{amount}} BNB · {{name}}",
+      "sellSuccess": "賣出成功：{{amount}} · {{name}}",
+      "txFailed": "交易失敗，請重試"
+    },
+    "sub": "RWA 代幣行情與交易",
+    "empty": "暫無代幣",
+    "noMore": "已加載全部",
+    "coin": "幣種",
+    "price": "價格 (BNB)",
+    "volume24h": "24H 成交額",
+    "trend": "走勢",
+    "mc": "MC",
+    "live": "LIVE",
+    "liquidity": "流動性",
+    "holders": "持有人",
+    "creator": "創建者",
+    "contract": "合約地址",
+    "viewOnExplorer": "在區塊瀏覽器查看",
+    "valuationAmount": "估值金額",
+    "backToList": "返回交易列表",
+    "viewAsset": "查看關聯藏品",
+    "mockHint": "目前為演示資料，買賣操作僅作介面預覽",
+    "mockTrade": "{{side}} 功能演示中，敬請期待",
+    "toolbar": {
+      "quickBuy": "Quick buy",
+      "quickBuyAmount": "快捷買入金額",
+      "grid": "Grid",
+      "table": "Table",
+      "filter": "篩選",
+      "settings": "設定",
+      "filterLive": "僅顯示 LIVE 代幣",
+      "filterAll": "顯示全部代幣",
+      "settingsHint": "列表設定演示中，敬請期待",
+      "emptyFiltered": "暫無符合條件的代幣",
+      "filterTab": {
+        "hot": "熱門代幣",
+        "curveNew": "內盤打新",
+        "launchedQuality": "外盤優質"
+      }
+    },
+    "detail": {
+      "share": "分享",
+      "ago": "前",
+      "showMore": "展開更多",
+      "showLess": "收起",
+      "viewTerminal": "在終端查看 →",
+      "change24h": "24hr",
+      "ath": "ATH",
+      "candles": "K 線",
+      "tradeDisplay": "交易展示",
+      "showBubbles": "顯示氣泡",
+      "priceMcap": "價格/市值",
+      "about": "關於 ${{symbol}}",
+      "price": "價格",
+      "holdersTab": "持有人",
+      "tradesTab": "成交",
+      "holdersSub": "按代幣餘額排名的錢包列表",
+      "allHolders": "全部持有人",
+      "bubbleMap": "氣泡圖",
+      "holderCol": "持有人",
+      "supplyCol": "持倉佔比",
+      "entryCol": "入場市值",
+      "pnlCol": "盈虧",
+      "followers": "粉絲",
+      "tradesEmpty": "成交記錄演示中，敬請期待",
+      "balance": "餘額",
+      "amountPlaceholder": "輸入金額",
+      "addBnb": "添加 BNB",
+      "sellToken": "賣出代幣",
+      "community": "社區",
+      "visitCommunity": "訪問社區 →",
+      "recentCallouts": "近期喊單",
+      "calledAt": "喊單於",
+      "similarCoins": "相似代幣",
+      "creatorRewards": "創作者獎勵",
+      "coinTimeline": "代幣時間線",
+      "copied": "合約地址已複製",
+      "copyFailed": "複製失敗"
+    }
+  },
+  "era": {
+    "songToYuan": "宋末元初",
+    "ming": "明代",
+    "modern": "近現代",
+    "qing": "清代",
+    "han": "漢代"
+  },
+  "material": {
+    "porcelain": "瓷器",
+    "ricePaper": "紙本水墨",
+    "jadeite": "翡翠",
+    "giltBronze": "銅鎏金",
+    "hetianJade": "和田玉",
+    "lacquer": "雕漆",
+    "rosewood": "紫檀"
+  },
+  "source": {
+    "zhongxin": "中信國際拍賣行",
+    "auction": "國際拍賣會",
+    "collector": "私人藏家"
+  },
+  "portfolio": {
+    "pleaseConnect": "請先連接錢包查看資產",
+    "totalValue": "資產總價值",
+    "chaiBalance": "CHAI 餘額",
+    "walletAddress": "錢包地址",
+    "myHoldings": "我的持倉",
+    "myLaunchedCoins": "我發的幣",
+    "asset": "資產",
+    "shares": "持有份額",
+    "marketValue": "市值",
+    "trade": "交易",
+    "claimDividend": "提取分紅",
+    "claiming": "領取中…",
+    "noDividend": "暫無可領取分紅",
+    "claimConfirmTitle": "確認領取分紅",
+    "claimConfirmContent": "可領取 {{amount}} BNB，確認領取？",
+    "view": "查看",
+    "emptyHoldings": "暫無持倉",
+    "emptyLaunched": "暫無發幣"
+  },
+  "tx": {
+    "time": "時間",
+    "asset": "資產",
+    "type": "類型",
+    "amount": "數量",
+    "price": "價格",
+    "total": "金額",
+    "hash": "交易雜湊",
+    "success": {
+      "title": "交易成功"
+    },
+    "error": {
+      "title": "交易失敗"
+    },
+    "viewDetail": "查看詳情"
+  },
+  "txError": {
+    "rejected": "您已取消簽名",
+    "insufficientFunds": "餘額不足以支付手續費"
+  },
+  "leaderboard": {
+    "sub": "按市值熱度排序",
+    "asset": "代幣",
+    "price": "價格 (BNB)",
+    "progress": "進度",
+    "marketCap": "市值 (BNB)",
+    "volume24h": "24H 交易額 (BNB)",
+    "holders": "持有人",
+    "liq": "LIQ (BNB)",
+    "change5m": "5M",
+    "change1h": "1H",
+    "change4h": "4H",
+    "change24h": "24H",
+    "tax": "稅收",
+    "graduated": "已畢業"
+  },
+  "tradingView": {
+    "sub": "市場分析工具",
+    "introBefore": "我們利用 TradingView 技術以圖表形式呈現交易資訊，探索 TradingView ",
+    "screener": "股票篩選器",
+    "introAfter": "及更多先進的市場分析工具。"
+  },
+  "notFound": {
+    "title": "頁面不存在",
+    "back": "返回首頁"
+  }
+}

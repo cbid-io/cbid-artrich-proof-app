@@ -7,6 +7,8 @@ export const ROUTE_PATHS = {
   /** 艺术品详情 */
   ART: '/art',
   ART_DETAIL: '/art/:nftContract/:nftId',
+  /** 小程序 */
+  MINI_PROGRAM: '/mini-program',
   /** 发射台 / 项目详情 */
   LAUNCHPAD: '/launchpad',
   /** 发射台详情路由模板（无 nft 信息时 nftContract 传 -、nftId 传 0） */
@@ -39,6 +41,7 @@ export const MENU_ITEMS: MenuItem[] = [
   { path: ROUTE_PATHS.HOME, labelKey: 'menu.home', icon: 'home' },
   { path: ROUTE_PATHS.TRADE, labelKey: 'menu.trade', icon: 'trade' },
   { path: ROUTE_PATHS.LIBRARY, labelKey: 'menu.library', icon: 'library' },
+  { path: ROUTE_PATHS.MINI_PROGRAM, labelKey: 'menu.miniProgram', icon: 'miniProgram' },
   { path: ROUTE_PATHS.LAUNCHPAD, labelKey: 'menu.launchpad', icon: 'launchpad' },
   { path: ROUTE_PATHS.LEADERBOARD, labelKey: 'menu.leaderboard', icon: 'leaderboard' },
   { path: ROUTE_PATHS.PORTFOLIO, labelKey: 'menu.portfolio', icon: 'portfolio' },

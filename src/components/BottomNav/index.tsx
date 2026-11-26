@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import {
   HomeOutlined,
   AppstoreOutlined,
+  MobileOutlined,
   RocketOutlined,
   WalletOutlined,
   SwapOutlined,
@@ -26,6 +27,7 @@ const MAIN_ITEMS = [
 ] as const
 
 const MORE_ITEMS = [
+  { path: ROUTE_PATHS.MINI_PROGRAM, labelKey: 'menu.miniProgram', icon: <MobileOutlined /> },
   { path: ROUTE_PATHS.LAUNCHPAD, labelKey: 'menu.launchpad', icon: <RocketOutlined /> },
   { path: ROUTE_PATHS.LEADERBOARD, labelKey: 'menu.leaderboard', icon: <TrophyOutlined /> },
 ] as const

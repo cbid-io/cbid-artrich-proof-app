@@ -35,6 +35,7 @@
     "home": "首頁",
     "trade": "交易",
     "library": "藝術品",
+    "miniProgram": "小程式",
     "launchpad": "發射台",
     "portfolio": "我的資產",
     "portfolioShort": "我的",
@@ -42,6 +43,16 @@
     "leaderboard": "排行榜",
     "tradingView": "TradingView",
     "badgeHot": "HOT"
+  },
+  "miniProgram": {
+    "subtitle": "// 由 FLAPHOST 驅動、持續可訪問，並支持自定義玩法的小程式。",
+    "submit": "提交小程式",
+    "docs": "開發者文檔",
+    "building": "正在開發應用？",
+    "contact": "聯繫我們",
+    "hot": "熱門",
+    "all": "全部",
+    "count": "{{count}} 個小程式"
   },
   "bottomNav": {
     "label": "底部導航",
@@ -176,6 +187,7 @@
   },
   "launchpad": {
     "title": "發射代幣",
+    "usingMiniProgram": "使用小程式：{{name}}",
     "marketCapNow": "目前市值",
     "buy": "買入",
     "sell": "賣出",

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import {
   HomeOutlined,
   AppstoreOutlined,
+  MobileOutlined,
   RocketOutlined,
   WalletOutlined,
   SwapOutlined,
@@ -16,6 +17,7 @@ import styles from './index.module.css'
 const ICONS: Record<string, React.ReactNode> = {
   home: <HomeOutlined />,
   library: <AppstoreOutlined />,
+  miniProgram: <MobileOutlined />,
   launchpad: <RocketOutlined />,
   portfolio: <WalletOutlined />,
   trade: <SwapOutlined />,

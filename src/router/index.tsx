@@ -3,6 +3,7 @@ import { Layout } from '@/components/Layout'
 import { Home } from '@/pages/Home'
 import { Library } from '@/pages/Library'
 import { ArtDetail } from '@/pages/Art'
+import { MiniProgram } from '@/pages/MiniProgram'
 import { Launchpad } from '@/pages/Launchpad'
 import { Portfolio } from '@/pages/Portfolio'
 import { Trade } from '@/pages/Trade'
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: ROUTE_PATHS.LIBRARY, element: <Library /> },
       { path: ROUTE_PATHS.ART_DETAIL, element: <ArtDetail /> },
+      { path: ROUTE_PATHS.MINI_PROGRAM, element: <MiniProgram /> },
       { path: ROUTE_PATHS.LAUNCHPAD, element: <Launchpad /> },
       { path: ROUTE_PATHS.LAUNCHPAD_DETAIL, element: <Launchpad /> },
       { path: ROUTE_PATHS.TRADE, element: <Trade /> },

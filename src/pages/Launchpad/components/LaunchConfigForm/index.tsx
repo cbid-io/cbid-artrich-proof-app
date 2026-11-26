@@ -15,6 +15,8 @@ type AllocKey = (typeof ALLOC_KEYS)[number]
 interface LaunchConfigFormProps {
   form: FormInstance<LaunchFormValues>
   defaultValues: LaunchFormValues
+  /** 已绑定 NFT 时符号取自链上名称，禁止手改 */
+  symbolLocked: boolean
   account: string | null | undefined
   taxRate: number
   allocTotal: number
@@ -32,6 +34,7 @@ interface LaunchConfigFormProps {
 export function LaunchConfigForm({
   form,
   defaultValues,
+  symbolLocked,
   account,
   taxRate,
   allocTotal,
@@ -54,20 +57,25 @@ export function LaunchConfigForm({
 
   return (
     <Form form={form} layout="vertical" requiredMark initialValues={defaultValues} onFinish={onFinish}>
-      {/* Symbol 固定为绑定 NFT 的 tokenName，禁止修改 */}
       <Form.Item
         name="symbol"
         label={
           <>
             {t('launchpad.tokenSymbol')}
-            <Tooltip title={t('launchpad.tokenSymbolTip')}>
-              <QuestionCircleOutlined className={styles.allocTipIcon} />
-            </Tooltip>
+            {symbolLocked ? (
+              <Tooltip title={t('launchpad.tokenSymbolTip')}>
+                <QuestionCircleOutlined className={styles.allocTipIcon} />
+              </Tooltip>
+            ) : null}
           </>
         }
         rules={[{ required: true, message: t('launchpad.msg.symbolRequired') }]}
       >
-        <Input size="large" disabled placeholder={t('launchpad.tokenSymbolPlaceholder')} />
+        <Input
+          size="large"
+          disabled={symbolLocked}
+          placeholder={t('launchpad.tokenSymbolPlaceholder')}
+        />
       </Form.Item>
 
       <div className={styles.field}>

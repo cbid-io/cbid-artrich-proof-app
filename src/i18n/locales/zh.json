@@ -35,6 +35,7 @@
     "home": "首页",
     "trade": "交易",
     "library": "艺术品",
+    "miniProgram": "小程序",
     "launchpad": "发射台",
     "portfolio": "我的资产",
     "portfolioShort": "我的",
@@ -42,6 +43,16 @@
     "leaderboard": "排行榜",
     "tradingView": "TradingView",
     "badgeHot": "HOT"
+  },
+  "miniProgram": {
+    "subtitle": "// 由 FLAPHOST 驱动、持续可访问，並支持自定义玩法的小程序。",
+    "submit": "提交小程序",
+    "docs": "开发者文档",
+    "building": "正在开发应用？",
+    "contact": "联系我们",
+    "hot": "热门",
+    "all": "全部",
+    "count": "{{count}} 个小程序"
   },
   "bottomNav": {
     "label": "底部导航",
@@ -176,6 +187,7 @@
   },
   "launchpad": {
     "title": "发射代币",
+    "usingMiniProgram": "使用小程序：{{name}}",
     "marketCapNow": "当前市值",
     "buy": "买入",
     "sell": "卖出",

@@ -35,6 +35,7 @@
     "home": "Home",
     "trade": "Trade",
     "library": "Artworks",
+    "miniProgram": "Mini Program",
     "launchpad": "Launchpad",
     "portfolio": "My Assets",
     "portfolioShort": "Me",
@@ -42,6 +43,17 @@
     "leaderboard": "Leaderboard",
     "tradingView": "TradingView",
     "badgeHot": "HOT"
+  },
+  "miniProgram": {
+    "subtitle": "// Powered by FLAPHOST. Always on, with room for custom mini program play.",
+    "submit": "Submit Mini Program",
+    "docs": "Developer Docs",
+    "building": "Building an app?",
+    "contact": "Contact us",
+    "hot": "Hot",
+    "all": "All",
+    "count_one": "{{count}} mini program",
+    "count_other": "{{count}} mini programs"
   },
   "bottomNav": {
     "label": "Bottom navigation",
@@ -176,6 +188,7 @@
   },
   "launchpad": {
     "title": "Launch Token",
+    "usingMiniProgram": "Using mini program: {{name}}",
     "marketCapNow": "Current Market Cap",
     "buy": "Buy",
     "sell": "Sell",

@@ -14,6 +14,19 @@ export interface LaunchFormValues {
   debox: string
 }
 
+/** 小程序带入的规则：税率、分配、分红门槛、初始买入。符号、地址和社交链接由用户填写 */
+export type LaunchRulePreset = Pick<
+  LaunchFormValues,
+  'taxRate' | 'marketing' | 'dividend' | 'burn' | 'dividendMin' | 'initialBuy'
+>
+
+/** 从小程序进入发射台时，通过路由 state 带入的规则模版 */
+export interface LaunchpadLocationState {
+  launchForm?: LaunchRulePreset
+  /** 模版来源小程序名称，用于标题下的提示 */
+  miniProgramName?: string
+}
+
 export const DEFAULT_LAUNCH_FORM_VALUES: LaunchFormValues = {
   symbol: '',
   taxRate: 3,

@@ -1,12 +1,16 @@
-import { useEffect } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useMemo } from 'react'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Form } from 'antd'
 import type { Rule } from 'antd/es/form'
 import { ROUTE_PATHS } from '@/router/routes'
 import { isValidAddress } from '@/utils/format'
 import { useWallet } from '@/wallet/useWallet'
-import { DEFAULT_LAUNCH_FORM_VALUES, type LaunchFormValues } from '@/pages/Launchpad/types'
+import {
+  DEFAULT_LAUNCH_FORM_VALUES,
+  type LaunchFormValues,
+  type LaunchpadLocationState,
+} from '@/pages/Launchpad/types'
 import { useArtworkDetail } from '@/pages/Launchpad/hooks/useArtworkDetail'
 import { useLaunchSymbol } from '@/pages/Launchpad/hooks/useLaunchSymbol'
 import { useMaxInitialBuy } from '@/pages/Launchpad/hooks/useMaxInitialBuy'
@@ -19,7 +23,18 @@ import styles from './index.module.css'
 export function Launchpad() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const location = useLocation()
   const [form] = Form.useForm<LaunchFormValues>()
+  const locationState = location.state as LaunchpadLocationState | null
+  const launchPreset = locationState?.launchForm
+  const templateHint = useMemo(() => {
+    const name = locationState?.miniProgramName?.trim()
+    return name ? t('launchpad.usingMiniProgram', { name }) : ''
+  }, [locationState?.miniProgramName, t])
+  const defaultValues = useMemo(
+    () => ({ ...DEFAULT_LAUNCH_FORM_VALUES, ...launchPreset }),
+    [launchPreset],
+  )
   const { nftContract: nftContractParam, nftId: nftIdParam } = useParams()
   // 路由参数里的 NFT 信息（'-' / '0' 为占位，视为空）
   const routeNftContract =
@@ -32,13 +47,18 @@ export function Launchpad() {
   useLaunchSymbol(form, routeNftContract, routeNftTokenId)
 
   // 监听关键字段以驱动联动（税费分配总和、可买入上限、动态必填规则）
-  const taxRate = Form.useWatch('taxRate', form) ?? DEFAULT_LAUNCH_FORM_VALUES.taxRate
-  const marketing = Form.useWatch('marketing', form) ?? DEFAULT_LAUNCH_FORM_VALUES.marketing
-  const dividend = Form.useWatch('dividend', form) ?? DEFAULT_LAUNCH_FORM_VALUES.dividend
-  const burn = Form.useWatch('burn', form) ?? DEFAULT_LAUNCH_FORM_VALUES.burn
+  const taxRate = Form.useWatch('taxRate', form) ?? defaultValues.taxRate
+  const marketing = Form.useWatch('marketing', form) ?? defaultValues.marketing
+  const dividend = Form.useWatch('dividend', form) ?? defaultValues.dividend
+  const burn = Form.useWatch('burn', form) ?? defaultValues.burn
 
   const allocTotal = marketing + dividend + burn
   const allocValid = allocTotal === 100
+
+  useEffect(() => {
+    if (!launchPreset) return
+    form.setFieldsValue(launchPreset)
+  }, [form, launchPreset])
 
   // 营销地址默认填入连接的钱包地址（仅当字段为空，避免覆盖用户手动输入）
   useEffect(() => {
@@ -108,7 +128,10 @@ export function Launchpad() {
 
   return (
     <div className={styles.page}>
-      <h2 className={styles.pageTitle}>{t('launchpad.title')}</h2>
+      <header className={styles.heading}>
+        <h2 className={styles.pageTitle}>{t('launchpad.title')}</h2>
+        {templateHint ? <p className={styles.templateHint}>{templateHint}</p> : null}
+      </header>
 
       <div className={styles.body}>
         {/* 左栏：艺术品选择与信息 */}
@@ -126,8 +149,10 @@ export function Launchpad() {
         <div className={styles.card}>
           <div className={styles.cardTitle}>{t('launchpad.configTitle')}</div>
           <LaunchConfigForm
+            key={defaultValues.symbol || 'default'}
             form={form}
-            defaultValues={DEFAULT_LAUNCH_FORM_VALUES}
+            defaultValues={defaultValues}
+            symbolLocked={hasNft}
             account={account}
             taxRate={taxRate}
             allocTotal={allocTotal}
